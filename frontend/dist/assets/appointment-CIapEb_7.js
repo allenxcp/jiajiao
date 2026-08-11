@@ -1,0 +1,1 @@
+import{C as e}from"./index-BigCsMGf.js";const a={getList:()=>e.get("/appointments/"),create:t=>e.post("/appointments/",t),getDetail:t=>e.get(`/appointments/${t}/`),confirm:t=>e.post(`/appointments/${t}/confirm/`),cancel:(t,n)=>e.post(`/appointments/${t}/cancel/`,{reason:n}),getCalendar:()=>e.get("/appointments/calendar/")};export{a};

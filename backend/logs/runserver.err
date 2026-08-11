@@ -1,0 +1,523 @@
+[DEBUG] 2026-07-09 21:34:59,741 selector_events Using selector: SelectSelector
+C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\rest_framework_simplejwt\__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+[DEBUG] 2026-07-09 21:35:01,871 selector_events Using selector: SelectSelector
+C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\rest_framework_simplejwt\__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+[INFO] 2026-07-09 21:35:06,676 consumers [WS] user=? recv type=authenticate
+[INFO] 2026-07-09 21:35:06,838 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 authenticated, rooms=['991ef528-bf8f-4b68-893c-5d18904e50c9', '5ab8e1fe-e60e-444a-a57d-240f08f8d12c']
+[INFO] 2026-07-09 21:35:06,890 consumers [WS] broadcast_presence user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 status=online rooms=['991ef528-bf8f-4b68-893c-5d18904e50c9', '5ab8e1fe-e60e-444a-a57d-240f08f8d12c']
+[INFO] 2026-07-09 21:35:09,801 logger GET /api/im/rooms/ 200 135ms
+[INFO] 2026-07-09 21:35:20,512 consumers [WS] user=? recv type=authenticate
+[WARNING] 2026-07-09 21:35:20,513 client 验证 token 失败: {'detail': ErrorDetail(string='此令牌对任何类型的令牌无效', code='token_not_valid'), 'code': ErrorDetail(string='token_not_valid', code='token_not_valid'), 'messages': [{'token_class': ErrorDetail(string='AccessToken', code='token_not_valid'), 'token_type': ErrorDetail(string='access', code='token_not_valid'), 'message': ErrorDetail(string='令牌无效或已过期', code='token_not_valid')}]}
+[INFO] 2026-07-09 21:35:28,712 logger GET /api/im/rooms/ 200 35ms
+[INFO] 2026-07-09 21:35:37,661 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 recv type=ping
+[INFO] 2026-07-09 21:35:39,766 logger GET /api/im/rooms/ 200 95ms
+[INFO] 2026-07-09 21:36:07,670 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 recv type=ping
+[INFO] 2026-07-09 21:36:09,768 logger GET /api/im/rooms/ 200 95ms
+[INFO] 2026-07-09 21:36:28,697 logger GET /api/im/rooms/ 200 22ms
+[INFO] 2026-07-09 21:36:37,665 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 recv type=ping
+[INFO] 2026-07-09 21:37:07,673 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 recv type=ping
+[INFO] 2026-07-09 21:37:28,712 logger GET /api/im/rooms/ 200 43ms
+[INFO] 2026-07-09 21:37:28,781 logger GET /api/im/rooms/ 200 114ms
+[INFO] 2026-07-09 21:37:37,661 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 recv type=ping
+[INFO] 2026-07-09 21:38:07,665 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 recv type=ping
+[INFO] 2026-07-09 21:38:28,706 logger GET /api/im/rooms/ 200 37ms
+[INFO] 2026-07-09 21:38:28,785 logger GET /api/im/rooms/ 200 107ms
+[INFO] 2026-07-09 21:39:28,663 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 recv type=ping
+[INFO] 2026-07-09 21:39:28,712 logger GET /api/im/rooms/ 200 42ms
+[INFO] 2026-07-09 21:39:28,782 logger GET /api/im/rooms/ 200 111ms
+[INFO] 2026-07-09 21:40:28,673 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 recv type=ping
+[INFO] 2026-07-09 21:40:28,732 logger GET /api/im/rooms/ 200 39ms
+[INFO] 2026-07-09 21:40:28,800 logger GET /api/im/rooms/ 200 108ms
+[INFO] 2026-07-09 21:41:28,660 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 recv type=ping
+[INFO] 2026-07-09 21:41:28,715 logger GET /api/im/rooms/ 200 47ms
+[INFO] 2026-07-09 21:41:28,789 logger GET /api/im/rooms/ 200 123ms
+[INFO] 2026-07-09 21:42:28,668 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 recv type=ping
+[INFO] 2026-07-09 21:42:28,726 logger GET /api/im/rooms/ 200 48ms
+[INFO] 2026-07-09 21:42:28,798 logger GET /api/im/rooms/ 200 122ms
+[INFO] 2026-07-09 21:43:28,666 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 recv type=ping
+[INFO] 2026-07-09 21:43:28,712 logger GET /api/im/rooms/ 200 38ms
+[INFO] 2026-07-09 21:43:28,780 logger GET /api/im/rooms/ 200 107ms
+[INFO] 2026-07-09 21:44:28,661 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 recv type=ping
+[INFO] 2026-07-09 21:44:28,706 logger GET /api/im/rooms/ 200 38ms
+[INFO] 2026-07-09 21:44:28,774 logger GET /api/im/rooms/ 200 107ms
+[INFO] 2026-07-09 21:45:28,673 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 recv type=ping
+[INFO] 2026-07-09 21:45:28,721 logger GET /api/im/rooms/ 200 41ms
+[INFO] 2026-07-09 21:45:28,789 logger GET /api/im/rooms/ 200 110ms
+[INFO] 2026-07-09 21:46:28,672 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 recv type=ping
+[INFO] 2026-07-09 21:46:28,717 logger GET /api/im/rooms/ 200 38ms
+[INFO] 2026-07-09 21:46:28,794 logger GET /api/im/rooms/ 200 114ms
+[INFO] 2026-07-09 21:47:28,661 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 recv type=ping
+[INFO] 2026-07-09 21:47:28,716 logger GET /api/im/rooms/ 200 47ms
+[INFO] 2026-07-09 21:47:28,787 logger GET /api/im/rooms/ 200 118ms
+[INFO] 2026-07-09 21:48:28,663 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 recv type=ping
+[INFO] 2026-07-09 21:48:28,707 logger GET /api/im/rooms/ 200 37ms
+[INFO] 2026-07-09 21:48:28,792 logger GET /api/im/rooms/ 200 110ms
+[INFO] 2026-07-09 21:49:28,671 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 recv type=ping
+[INFO] 2026-07-09 21:49:28,720 logger GET /api/im/rooms/ 200 42ms
+[INFO] 2026-07-09 21:49:28,787 logger GET /api/im/rooms/ 200 109ms
+[INFO] 2026-07-09 21:50:28,662 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 recv type=ping
+[INFO] 2026-07-09 21:50:28,722 logger GET /api/im/rooms/ 200 52ms
+[INFO] 2026-07-09 21:50:28,793 logger GET /api/im/rooms/ 200 124ms
+[INFO] 2026-07-09 21:51:28,669 consumers [WS] user=8c7e611f-bf30-4ef2-94d0-98b2985ad379 recv type=ping
+[INFO] 2026-07-09 21:51:[DEBUG] 2026-07-09 22:05:31,129 selector_events Using selector: SelectSelector
+C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\rest_framework_simplejwt\__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+[CRITICAL] 2026-07-09 22:05:33,106 server Listen failure: Couldn't listen on 0.0.0.0:8000: [WinError 10048] 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。.
+[DEBUG] 2026-07-09 22:47:23,162 selector_events Using selector: SelectSelector
+C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\rest_framework_simplejwt\__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+[DEBUG] 2026-07-09 22:47:40,805 selector_events Using selector: SelectSelector
+C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\rest_framework_simplejwt\__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+[CRITICAL] 2026-07-09 22:47:42,641 server Listen failure: Couldn't listen on 0.0.0.0:8000: [WinError 10048] 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。.
+[DEBUG] 2026-07-09 22:56:03,302 selector_events Using selector: SelectSelector
+C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\rest_framework_simplejwt\__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+[CRITICAL] 2026-07-09 22:56:05,567 server Listen failure: Couldn't listen on 0.0.0.0:8000: [WinError 10048] 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。.
+[DEBUG] 2026-07-09 22:56:24,450 selector_events Using selector: SelectSelector
+C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\rest_framework_simplejwt\__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "D:\ProgramData\anaconda3\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "D:\ProgramData\anaconda3\Lib\threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\daphne\management\commands\runserver.py", line 96, in inner_run
+    self.check(display_num_errors=True)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\management\base.py", line 485, in check
+    all_issues = checks.run_checks(
+        app_configs=app_configs,
+    ...<2 lines>...
+        databases=databases,
+    )
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\checks\registry.py", line 88, in run_checks
+    new_errors = check(app_configs=app_configs, databases=databases)
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\checks\urls.py", line 14, in check_url_config
+    return check_resolver(resolver)
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\checks\urls.py", line 24, in check_resolver
+    return check_method()
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\resolvers.py", line 494, in check
+    for pattern in self.url_patterns:
+                   ^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\functional.py", line 57, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\resolvers.py", line 715, in url_patterns
+    patterns = getattr(self.urlconf_module, "urlpatterns", self.urlconf_module)
+                       ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\functional.py", line 57, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\resolvers.py", line 708, in urlconf_module
+    return import_module(self.urlconf_name)
+  File "D:\ProgramData\anaconda3\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1027, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "E:\workspace\python-prj\jiajiao\backend\config\urls.py", line 35, in <module>
+    path('api/im/', include('apps.chat.urls')),
+                    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\conf.py", line 38, in include
+    urlconf_module = import_module(urlconf_module)
+  File "D:\ProgramData\aException in thread django-main-thread:
+Traceback (most recent call last):
+  File "D:\ProgramData\anaconda3\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "D:\ProgramData\anaconda3\Lib\threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\daphne\management\commands\runserver.py", line 96, in inner_run
+    self.check(display_num_errors=True)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\management\base.py", line 485, in check
+    all_issues = checks.run_checks(
+        app_configs=app_configs,
+    ...<2 lines>...
+        databases=databases,
+    )
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\checks\registry.py", line 88, in run_checks
+    new_errors = check(app_configs=app_configs, databases=databases)
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\checks\urls.py", line 14, in check_url_config[DEBUG] 2026-07-09 22:56:54,208 selector_events Using selector: SelectSelector
+C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\rest_framework_simplejwt\__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "D:\ProgramData\anaconda3\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "D:\ProgramData\anaconda3\Lib\threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\daphne\management\commands\runserver.py", line 96, in inner_run
+    self.check(display_num_errors=True)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\management\base.py", line 485, in check
+    all_issues = checks.run_checks(
+        app_configs=app_configs,
+    ...<2 lines>...
+        databases=databases,
+    )
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\checks\registry.py", line 88, in run_checks
+    new_errors = check(app_configs=app_configs, databases=databases)
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\checks\urls.py", line 14, in check_url_config
+    return check_resolver(resolver)
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\checks\urls.py", line 24, in check_resolver
+    return check_method()
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\resolvers.py", line 494, in check
+    for pattern in self.url_patterns:
+                   ^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\functional.py", line 57, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\resolvers.py", line 715, in url_patterns
+    patterns = getattr(self.urlconf_module, "urlpatterns", self.urlconf_module)
+                       ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\functional.py", line 57, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\resolvers.py", line 708, in urlconf_module
+    return import_module(self.urlconf_name)
+  File "D:\ProgramData\anaconda3\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1027, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "E:\workspace\python-prj\jiajiao\backend\config\urls.py", line 35, in <module>
+    path('api/im/', include('apps.chat.urls')),
+                    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\conf.py", line 38, in include
+    urlconf_module = import_module(urlconf_module)
+  File "D:\ProgramData\aException in thread django-main-thread:
+Traceback (most recent call last):
+  File "D:\ProgramData\anaconda3\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "D:\ProgramData\anaconda3\Lib\threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\daphne\management\commands\runserver.py", line 96, in inner_run
+    self.check(display_num_errors=True)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\management\base.py", line 485, in check
+    all_issues = checks.run_checks(
+        app_configs=app_configs,
+    ...<2 lines>...
+   [DEBUG] 2026-07-09 23:03:18,338 selector_events Using selector: SelectSelector
+C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\rest_framework_simplejwt\__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "D:\ProgramData\anaconda3\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "D:\ProgramData\anaconda3\Lib\threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\daphne\management\commands\runserver.py", line 96, in inner_run
+    self.check(display_num_errors=True)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\management\base.py", line 485, in check
+    all_issues = checks.run_checks(
+        app_configs=app_configs,
+    ...<2 lines>...
+        databases=databases,
+    )
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\checks\registry.py", line 88, in run_checks
+    new_errors = check(app_configs=app_configs, databases=databases)
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\checks\urls.py", line 14, in check_url_config
+    return check_resolver(resolver)
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\checks\urls.py", line 24, in check_resolver
+    return check_method()
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\resolvers.py", line 494, in check
+    for pattern in self.url_patterns:
+                   ^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\functional.py", line 57, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\resolvers.py", line 715, in url_patterns
+    patterns = getattr(self.urlconf_module, "urlpatterns", self.urlconf_module)
+                       ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\functional.py", line 57, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\resolvers.py", line 708, in urlconf_module
+    return import_module(self.urlconf_name)
+  File "D:\ProgramData\anaconda3\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1027, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "E:\workspace\python-prj\jiajiao\backend\config\urls.py", line 35, in <module>
+    path('api/im/', include('apps.chat.urls')),
+                    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\conf.py", line 38, in include
+    urlconf_module = import_module(urlconf_module)
+  File "D:\ProgramData\aException in thread django-main-thread:
+Traceback (most recent call last):
+  File "D:\ProgramData\anaconda3\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "D:\ProgramData\anaconda3\Lib\threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\daphne\management\commands\runserver.py", line 96, in inner_run
+    self.check(display_num_errors=True)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\management\base.py", line 485, in check
+    all_issues = checks.run_checks(
+        app_configs=app_configs,
+    ...<2 lines>...
+   [DEBUG] 2026-07-09 23:10:08,799 selector_events Using selector: SelectSelector
+C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\rest_framework_simplejwt\__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "D:\ProgramData\anaconda3\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "D:\ProgramData\anaconda3\Lib\threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\daphne\management\commands\runserver.py", line 96, in inner_run
+    self.check(display_num_errors=True)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\management\base.py", line 485, in check
+    all_issues = checks.run_checks(
+        app_configs=app_configs,
+    ...<2 lines>...
+        databases=databases,
+    )
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\checks\registry.py", line 88, in run_checks
+    new_errors = check(app_configs=app_configs, databases=databases)
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\checks\urls.py", line 14, in check_url_config
+    return check_resolver(resolver)
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\checks\urls.py", line 24, in check_resolver
+    return check_method()
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\resolvers.py", line 494, in check
+    for pattern in self.url_patterns:
+                   ^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\functional.py", line 57, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\resolvers.py", line 715, in url_patterns
+    patterns = getattr(self.urlconf_module, "urlpatterns", self.urlconf_module)
+                       ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\functional.py", line 57, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\resolvers.py", line 708, in urlconf_module
+    return import_module(self.urlconf_name)
+  File "D:\ProgramData\anaconda3\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1027, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "E:\workspace\python-prj\jiajiao\backend\config\urls.py", line 35, in <module>
+    path('api/im/', include('apps.chat.urls')),
+                    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\conf.py", line 38, in include
+    urlconf_module = import_module(urlconf_module)
+  File "D:\ProgramData\anaconda3\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1027, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "E:\workspace\python-prj\jiajiao\backend\apps\chat\urls.py", line 3, in <module>
+    from .views import (
+    ...<22 lines>...
+    )
+  File "E:\workspace\python-prj\jiajiao\backend\apps\chat\views.py", line 418
+    """鍒涘缓 AI 鍔╂墜浼氳瘽"""
+               ^
+SyntaxError: invalid character '╂' (U+2542)
+[DEBUG] 2026-07-09 23:11:34,919 selector_events Using selector: SelectSelector
+C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\rest_framework_simplejwt\__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+Exception in thread django-main-thread:
+Traceback (most recent call last):
+  File "D:\ProgramData\anaconda3\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "D:\ProgramData\anaconda3\Lib\threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\daphne\management\commands\runserver.py", line 96, in inner_run
+    self.check(display_num_errors=True)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\management\base.py", line 485, in check
+    all_issues = checks.run_checks(
+        app_configs=app_configs,
+    ...<2 lines>...
+        databases=databases,
+    )
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\checks\registry.py", line 88, in run_checks
+    new_errors = check(app_configs=app_configs, databases=databases)
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\checks\urls.py", line 14, in check_url_config
+    return check_resolver(resolver)
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\checks\urls.py", line 24, in check_resolver
+    return check_method()
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\resolvers.py", line 494, in check
+    for pattern in self.url_patterns:
+                   ^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\functional.py", line 57, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\resolvers.py", line 715, in url_patterns
+    patterns = getattr(self.urlconf_module, "urlpatterns", self.urlconf_module)
+                       ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\functional.py", line 57, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\resolvers.py", line 708, in urlconf_module
+    return import_module(self.urlconf_name)
+  File "D:\ProgramData\anaconda3\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1027, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "E:\workspace\python-prj\jiajiao\backend\config\urls.py", line 35, in <module>
+    path('api/im/', include('apps.chat.urls')),
+                    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\conf.py", line 38, in include
+    urlconf_module = import_module(urlconf_module)
+  File "D:\ProgramData\aException in thread django-main-thread:
+Traceback (most recent call last):
+  File "D:\ProgramData\anaconda3\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "D:\ProgramData\anaconda3\Lib\threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\autoreload.py", line 64, in wrapper
+    fn(*args, **kwargs)
+    ~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\daphne\management\commands\runserver.py", line 96, in inner_run
+    self.check(display_num_errors=True)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\core\management\base.py", line 485, in check
+    all_issues = checks.run_checks(
+        app_config[DEBUG] 2026-07-09 23:11:59,642 selector_events Using selector: SelectSelector
+C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\rest_framework_simplejwt\__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+-packages\django\core\checks\urls.py", line 24, in check_resolver
+    return check_method()
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\resolvers.py", line 494, in check
+    for pattern in self.url_patterns:
+                   ^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\functional.py", line 57, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\resolvers.py", line 715, in url_patterns
+    patterns = getattr(self.urlconf_module, "urlpatterns", self.urlconf_module)
+                       ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\utils\functional.py", line 57, in __get__
+    res = instance.__dict__[self.name] = self.func(instance)
+                                         ~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\resolvers.py", line 708, in urlconf_module
+    return import_module(self.urlconf_name)
+  File "D:\ProgramData\anaconda3\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1027, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "E:\workspace\python-prj\jiajiao\backend\config\urls.py", line 35, in <module>
+    path('api/im/', include('apps.chat.urls')),
+                    ~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\django\urls\conf.py", line 38, in include
+    urlconf_module = import_module(urlconf_module)
+  File "D:\ProgramData\anaconda3\Lib\importlib\__init__.py", line 88, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 1027, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "E:\workspace\python-prj\jiajiao\backend\apps\chat\urls.py", line 3, in <module>
+    from .views import (
+    ...<22 lines>...
+    )
+ImportError: cannot import name 'MessageRecallView' from 'apps.chat.views' (E:\workspace\python-prj\jiajiao\backend\apps\chat\views.py)
+[DEBUG] 2026-07-09 23:12:00,128 selector_events Using selector: SelectSelector
+C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\rest_framework_simplejwt\__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+[CRITICAL] 2026-07-09 23:12:02,258 server Listen failure: Couldn't listen on 0.0.0.0:8000: [WinError 10048] 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。.
+[DEBUG] 2026-07-09 23:17:02,780 selector_events Using selector: SelectSelector
+C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\rest_framework_simplejwt\__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+[CRITICAL] 2026-07-09 23:17:04,627 server Listen failure: Couldn't listen on 0.0.0.0:8000: [WinError 10048] 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。.
+[DEBUG] 2026-07-09 23:17:34,883 selector_events Using selector: SelectSelector
+C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\rest_framework_simplejwt\__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+[DEBUG] 2026-07-09 23:18:06,047 selector_events Using selector: SelectSelector
+C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\rest_framework_simplejwt\__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+[CRITICAL] 2026-07-09 23:18:07,970 server Listen failure: Couldn't listen on 0.0.0.0:8000: [WinError 10048] 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。.
+[DEBUG] 2026-07-10 09:41:32,049 selector_events Using selector: SelectSelector
+C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\rest_framework_simplejwt\__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution
+[CRITICAL] 2026-07-10 09:41:34,119 server Listen failure: Couldn't listen on 0.0.0.0:8000: [WinError 10048] 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。.
+[DEBUG] 2026-07-10 09:41:44,618 selector_events Using selector: SelectSelector
+C:\Users\xcp\AppData\Roaming\Python\Python313\site-packages\rest_framework_simplejwt\__init__.py:1: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import DistributionNotFound, get_distribution

@@ -1,0 +1,130 @@
+# 本地开发/测试编排：从源码构建镜像
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: jiajiao-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME:-jiajiao}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+  redis:
+    image: redis:7-alpine
+    container_name: jiajiao-redis
+    restart: always
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+
+  backend:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.backend
+    container_name: jiajiao-backend
+    restart: always
+    depends_on:
+      - mysql
+      - redis
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings.production
+      - SECRET_KEY=${SECRET_KEY}
+      - DB_NAME=${DB_NAME:-jiajiao}
+      - DB_USER=${DB_USER:-root}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_HOST=${DB_HOST:-mysql}
+      - DB_PORT=${DB_PORT:-3306}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379/0}
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS:-*}
+      - CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS:-http://localhost}
+    ports:
+      - "8000:8000"
+
+  celery-worker:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.backend
+    container_name: jiajiao-celery-worker
+    restart: always
+    command: celery -A config worker -l info -c 4
+    depends_on:
+      - mysql
+      - redis
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings.production
+      - SECRET_KEY=${SECRET_KEY}
+      - DB_NAME=${DB_NAME:-jiajiao}
+      - DB_USER=${DB_USER:-root}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_HOST=${DB_HOST:-mysql}
+      - DB_PORT=${DB_PORT:-3306}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379/0}
+
+  celery-beat:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.backend
+    container_name: jiajiao-celery-beat
+    restart: always
+    command: celery -A config beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler
+    depends_on:
+      - mysql
+      - redis
+    environment:
+      - DJANGO_SETTINGS_MODULE=config.settings.production
+      - SECRET_KEY=${SECRET_KEY}
+      - DB_NAME=${DB_NAME:-jiajiao}
+      - DB_USER=${DB_USER:-root}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_HOST=${DB_HOST:-mysql}
+      - DB_PORT=${DB_PORT:-3306}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379/0}
+
+  frontend:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.frontend
+    container_name: jiajiao-frontend
+    restart: always
+    ports:
+      - "8080:80"
+
+  admin:
+    build:
+      context: ../
+      dockerfile: docker/Dockerfile.admin
+    container_name: jiajiao-admin
+    restart: always
+    ports:
+      - "8081:80"
+
+  nginx:
+    image: nginx:1.24-alpine
+    container_name: jiajiao-nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - frontend_static:/usr/share/nginx/html
+      - admin_static:/usr/share/nginx/html/admin
+      - backend_static:/static
+      - backend_media:/media
+    depends_on:
+      - backend
+      - frontend
+      - admin
+
+volumes:
+  mysql_data:
+  redis_data:
+  frontend_static:
+  admin_static:
+  backend_static:
+  backend_media:

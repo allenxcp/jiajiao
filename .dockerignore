@@ -1,0 +1,68 @@
+# 全局 Docker 构建忽略文件
+# 减少构建上下文体积，加速镜像构建
+
+# Git
+.git
+.github
+.gitignore
+
+# 文档
+*.md
+README.md
+阿里云单服务器部署指南.md
+部署文档.md
+功能需求.md
+技术实现方案.md
+UI设计规范.md
+debug.md
+
+# IDE/编辑器
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# 前端依赖与构建产物
+frontend/node_modules
+frontend/.pnpm-store
+frontend/dist
+frontend/coverage
+admin/node_modules
+admin/.pnpm-store
+admin/dist
+admin/coverage
+
+# 后端 Python
+backend/__pycache__
+backend/*.py[cod]
+backend/*$py.class
+backend/*.so
+backend/.venv
+backend/venv
+backend/env
+backend/*.sqlite3
+backend/db.sqlite3
+backend/media
+backend/static
+backend/staticfiles
+backend/logs
+backend/backups
+backend/.pytest_cache
+backend/.coverage
+backend/htmlcov
+backend/tests
+
+# 本地开发与测试
+.env
+.env.*
+*.log
+
+# Docker 自身（构建产物）
+docker/.env
+docker/backups
+docker/app_data
+docker/app_media
+docker/app_static

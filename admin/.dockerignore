@@ -1,0 +1,33 @@
+# 依赖目录
+node_modules
+.pnpm-store
+
+# 构建产物
+dist
+*.tgz
+
+# 开发/测试
+*.log
+*.local
+.env
+.env.*
+coverage
+.nyc_output
+
+# 编辑器/IDE
+.vscode
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 其他
+.git
+.github
+*.md

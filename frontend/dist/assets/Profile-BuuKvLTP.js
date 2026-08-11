@@ -1,0 +1,1 @@
+import{d as s,i as a,o as c,a as n,c as l,p,_}from"./index-DuC5O8Sq.js";const d={class:"redirect-page"},i=s({__name:"Profile",setup(u){const o=p(),t=a();return c(()=>{var e;(((e=t.user)==null?void 0:e.role)||"student")==="teacher"?o.replace("/profile/teacher"):o.replace("/profile/student")}),(r,e)=>(n(),l("div",d))}}),m=_(i,[["__scopeId","data-v-59a04d29"]]);export{m as default};
