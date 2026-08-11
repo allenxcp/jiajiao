@@ -6,6 +6,7 @@
     </main>
     <Footer v-if="!isMessagesPage" />
     <Sidebar />
+    <LoginModal :visible="showLoginModal" @close="closeLoginModal" />
   </div>
 </template>
 
@@ -14,12 +15,15 @@ import { onMounted, onUnmounted, watch, ref } from 'vue'
 import Header from '@/components/Header.vue'
 import Footer from '@/components/Footer.vue'
 import Sidebar from '@/components/Sidebar.vue'
+import LoginModal from '@/components/LoginModal.vue'
 import { useUserStore } from '@/stores/user'
 import { useWebSocket } from '@/composables/useWebSocket'
 import { useRoute } from 'vue-router'
+import { useLoginModal } from '@/composables/useLoginModal'
 
 const route = useRoute()
 const userStore = useUserStore()
+const { showLoginModal, closeLoginModal } = useLoginModal()
 const { connect, disconnect, on, off } = useWebSocket()
 
 const isMessagesPage = ref(false)

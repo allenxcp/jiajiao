@@ -22,7 +22,6 @@
       </div>
     </div>
     
-    <LoginModal :visible="showLoginModal" @close="closeLoginModal" />
   </header>
 </template>
 
@@ -30,13 +29,12 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useUserStore } from '@/stores/user'
-import LoginModal from './LoginModal.vue'
 import { useLoginModal } from '@/composables/useLoginModal'
 
 const router = useRouter()
 const route = useRoute()
 const userStore = useUserStore()
-const { showLoginModal, openLoginModal, closeLoginModal } = useLoginModal()
+const { openLoginModal } = useLoginModal()
 const isScrolled = ref(false)
 
 const currentPath = computed(() => route.path)
@@ -87,8 +85,14 @@ onUnmounted(() => {
   min-height: 60px;
 }
 .header.home-page {
-  background: #E62129;
+  background: rgba(249,246,229,0.55);
+  backdrop-filter: blur(0);
   box-shadow: none;
+}
+.header.home-page.scrolled {
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 .header.scrolled {
   background: #fff;
@@ -124,8 +128,11 @@ onUnmounted(() => {
   position: relative;
   transition: color 0.3s ease;
 }
-.header.home-page .nav-item {
-  color: #fff;
+.header.home-page:not(.scrolled) .nav-item {
+  color: #4B5563;
+}
+.header.home-page:not(.scrolled) .nav-item:hover {
+  color: #EB4743;
 }
 .header.scrolled .nav-item {
   color: #333;
@@ -142,11 +149,8 @@ onUnmounted(() => {
   transform: translateX(-50%);
   width: 20px;
   height: 3px;
-  background: #fff;
+  background: #EB4743;
   border-radius: 2px;
-}
-.header.scrolled .nav-item.active::after {
-  background: #E62129;
 }
 .header-actions {
   display: flex;
@@ -172,13 +176,13 @@ onUnmounted(() => {
 .btn-auth:hover { 
   background: #DC2626;
 }
-.header.home-page .btn-auth {
-  background: rgba(255,255,255,0.2);
+.header.home-page:not(.scrolled) .btn-auth {
+  background: #EB4743;
   color: #fff;
-  border: 1px solid rgba(255,255,255,0.5);
+  border: none;
 }
-.header.home-page .btn-auth:hover {
-  background: rgba(255,255,255,0.3);
+.header.home-page:not(.scrolled) .btn-auth:hover {
+  background: #D63F3B;
 }
 .header.scrolled .btn-auth {
   background: #E62129;

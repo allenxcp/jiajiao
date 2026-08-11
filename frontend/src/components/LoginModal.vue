@@ -3,30 +3,30 @@
     <div class="modal-overlay"></div>
     <div class="modal-content">
       <button class="close-btn" @click="close">×</button>
-      
+
       <h2 class="modal-title">登录/注册</h2>
-      
+
       <form @submit.prevent="onSmsLogin" class="login-form">
         <div class="form-group phone-group">
           <div class="input-wrapper">
-            <span class="input-icon">📱</span>
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
             <span class="area-code">+86</span>
-            <input 
-              v-model="smsForm.phone" 
-              type="tel" 
+            <input
+              v-model="smsForm.phone"
+              type="tel"
               maxlength="11"
               placeholder="请输入您的手机号"
               class="form-input"
             />
           </div>
         </div>
-        
+
         <div class="form-group code-group">
           <div class="input-wrapper code-wrapper">
-            <span class="input-icon">✉️</span>
-            <input 
-              v-model="smsForm.code" 
-              type="text" 
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <input
+              v-model="smsForm.code"
+              type="text"
               maxlength="6"
               placeholder="请输入您的验证码"
               class="form-input"
@@ -36,11 +36,11 @@
             {{ countdown > 0 ? `${countdown}s` : '获取验证码' }}
           </button>
         </div>
-        
-        <div style="display:flex;justify-content:flex-end;align-items:center;margin-top:8px;">
-          <el-checkbox v-model="rememberMe" size="small" style="color:#888;">7天自动登录</el-checkbox>
+
+        <div class="remember-row">
+          <el-checkbox v-model="rememberMe" size="small">7天自动登录</el-checkbox>
         </div>
-        
+
         <div class="role-selector">
           <label :class="['role-option', { active: smsForm.role === 'student' }]">
             <input type="radio" v-model="smsForm.role" value="student" />
@@ -51,13 +51,13 @@
             <span>老师</span>
           </label>
         </div>
-        
+
         <button type="submit" class="submit-btn" :disabled="loading">
           {{ loading ? '登录中...' : '注册/登录' }}
         </button>
-        
+
         <p class="auto-login-hint">未注册手机验证后自动登录</p>
-        
+
         <p class="agreement-hint">
           点击注册/登录表示已阅读并同意<a href="#">《高迪用户协议》</a>和<a href="#">《高迪隐私政策》</a>
         </p>
@@ -78,7 +78,7 @@ const emit = defineEmits<{ (e: 'close'): void }>()
 
 const store = useUserStore()
 const router = useRouter()
-const { getRedirect, closeLoginModal: closeModal, loginRole } = useLoginModal()
+const { loginRole } = useLoginModal()
 
 const loading = ref(false)
 const countdown = ref(0)
@@ -152,7 +152,7 @@ async function onSmsLogin() {
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 1000;
+  z-index: 2000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -164,35 +164,37 @@ async function onSmsLogin() {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(2px);
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
 }
 
 .modal-content {
   position: relative;
-  width: 100%;
+  width: 92%;
   max-width: 420px;
   background: #fff;
-  border-radius: 0;
+  border-radius: 16px;
   padding: 0;
-  box-shadow: 0 0 0 100vh rgba(0,0,0,0.5);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
 }
 
 .close-btn {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 14px;
+  right: 14px;
   width: 32px;
   height: 32px;
   border: none;
   background: transparent;
-  font-size: 28px;
+  font-size: 26px;
   color: #9CA3AF;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 10;
+  line-height: 1;
 }
 .close-btn:hover {
   color: #1F2937;
@@ -203,14 +205,14 @@ async function onSmsLogin() {
   font-weight: 600;
   color: #1F2937;
   margin: 0;
-  padding: 32px 32px 24px;
+  padding: 32px 32px 8px;
   text-align: center;
 }
 
 .login-form {
   display: flex;
   flex-direction: column;
-  padding: 24px 32px;
+  padding: 24px 32px 32px;
   gap: 0;
 }
 
@@ -219,27 +221,30 @@ async function onSmsLogin() {
 }
 
 .phone-group {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .input-wrapper {
   display: flex;
   align-items: center;
-  padding: 15px 16px;
+  padding: 14px 16px;
   border: 1px solid #E5E7EB;
-  border-radius: 0;
+  border-radius: 10px;
   background: #fff;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .input-wrapper:focus-within {
-  border-color: #E62129;
+  border-color: #EB4743;
+  box-shadow: 0 0 0 3px rgba(235, 71, 67, 0.08);
 }
 
 .input-icon {
-  font-size: 16px;
+  width: 18px;
+  height: 18px;
   margin-right: 10px;
   color: #9CA3AF;
+  flex-shrink: 0;
 }
 
 .area-code {
@@ -251,6 +256,7 @@ async function onSmsLogin() {
   display: flex;
   align-items: center;
   gap: 4px;
+  flex-shrink: 0;
 }
 
 .form-input {
@@ -259,6 +265,7 @@ async function onSmsLogin() {
   outline: none;
   font-size: 15px;
   background: transparent;
+  min-width: 0;
 }
 
 .form-input::placeholder {
@@ -275,30 +282,45 @@ async function onSmsLogin() {
 }
 
 .code-btn {
-  padding: 0 20px;
+  padding: 0 18px;
   border: 1px solid #E5E7EB;
-  border-radius: 0;
+  border-radius: 10px;
   background: #fff;
   font-size: 14px;
-  color: #6B7280;
+  color: #EB4743;
   cursor: pointer;
   transition: all 0.2s;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .code-btn:hover:not(:disabled) {
-  background: #F9FAFB;
+  background: #FEF2F2;
+  border-color: #EB4743;
 }
 
 .code-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+  color: #9CA3AF;
+}
+
+.remember-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 10px;
+  margin-bottom: 4px;
+}
+.remember-row :deep(.el-checkbox__label) {
+  color: #888;
+  font-size: 13px;
 }
 
 .role-selector {
   display: flex;
   gap: 12px;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .role-option {
@@ -308,14 +330,14 @@ async function onSmsLogin() {
   justify-content: center;
   padding: 12px;
   border: 1px solid #E5E7EB;
-  border-radius: 0;
+  border-radius: 10px;
   cursor: pointer;
   transition: all 0.2s;
   background: #fff;
 }
 
 .role-option.active {
-  border-color: #E62129;
+  border-color: #EB4743;
   background: #FEF2F2;
 }
 
@@ -324,21 +346,21 @@ async function onSmsLogin() {
 }
 
 .role-option span {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   color: #6B7280;
 }
 
 .role-option.active span {
-  color: #E62129;
+  color: #EB4743;
 }
 
 .submit-btn {
   width: 100%;
-  padding: 16px;
+  padding: 15px;
   border: none;
-  border-radius: 0;
-  background: #E62129;
+  border-radius: 10px;
+  background: #EB4743;
   color: #fff;
   font-size: 16px;
   font-weight: 600;
@@ -348,7 +370,7 @@ async function onSmsLogin() {
 }
 
 .submit-btn:hover:not(:disabled) {
-  background: #DC2626;
+  background: #D63F3B;
 }
 
 .submit-btn:disabled {
@@ -372,7 +394,7 @@ async function onSmsLogin() {
 }
 
 .agreement-hint a {
-  color: #E62129;
+  color: #EB4743;
   text-decoration: none;
 }
 
@@ -383,12 +405,13 @@ async function onSmsLogin() {
     max-width: none;
     width: 100%;
     min-height: 100vh;
+    border-radius: 0;
   }
   .modal-title {
-    padding: 24px 24px 20px;
+    padding: 28px 24px 8px;
   }
   .login-form {
-    padding: 20px 24px;
+    padding: 20px 24px 28px;
   }
 }
 </style>
