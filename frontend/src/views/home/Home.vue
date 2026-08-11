@@ -15,13 +15,14 @@
       </div>
       <div class="wrap hero-in">
         <div class="hero-l">
-          <h1>高迪1对1<br>AI帮你<span class="hl">轻松找学伴</span></h1>
+          <h1>高迪1对1<br>AI帮你<span class="hl">轻松找老师</span></h1>
           <p>一对一在线陪伴，个性化定制方案，让每个孩子都能遇见适合自己的学习伙伴</p>
           <div class="hero-btns">
             <a class="btn btn-p btn-lg" @click="$router.push('/teachers')">
               立即匹配老师
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </a>
+            <a class="btn btn-o btn-lg" @click="$router.push('/demands')">按需求找学生</a>
           </div>
           <div class="hero-feats">
             <div class="hero-ft">

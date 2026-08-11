@@ -15,8 +15,8 @@
       <div class="footer-section">
         <h4>快速链接</h4>
         <ul>
-          <li><a href="/teachers">找学伴</a></li>
-          <li><a href="/demands">发布需求</a></li>
+          <li><a href="/teachers">找老师</a></li>
+          <li><a href="/demands">找家教</a></li>
           <li><a href="/contact">联系客服</a></li>
         </ul>
       </div>

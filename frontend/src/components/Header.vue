@@ -6,8 +6,8 @@
       </div>
       <nav class="nav">
         <a href="/" :class="['nav-item', currentPath === '/' ? 'active' : '']">首页</a>
-        <a href="/teachers" :class="['nav-item', currentPath.includes('/teachers') ? 'active' : '']">找学伴</a>
-        <a href="/demands" :class="['nav-item', currentPath.includes('/demands') ? 'active' : '']">需求广场</a>
+        <a href="/teachers" :class="['nav-item', currentPath.includes('/teachers') ? 'active' : '']">找老师</a>
+        <a href="/demands" :class="['nav-item', currentPath.includes('/demands') ? 'active' : '']">找家教</a>
       </nav>
       <div class="header-actions">
         <button v-if="!isLoggedIn" class="btn-auth" @click="openLoginModal">登录/注册</button>
