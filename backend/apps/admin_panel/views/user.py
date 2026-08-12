@@ -10,7 +10,7 @@ from apps.users.serializers import ChildSerializer
 from apps.appointment.models import Appointment
 from apps.order.models import Order
 from apps.accounts.models import UserCache
-from apps.im_admin.models import UserPunishment
+from apps.im_admin.models import UserPunishment, MessageReport
 from .utils import log_action, mask_phone
 
 # 用户最近活动视为在线的时间窗口
@@ -155,6 +155,30 @@ class AdminUserDetailView(APIView):
             ).data
 
         return api_response(data)
+
+    def delete(self, request, pk):
+        try:
+            user = User.objects.get(id=pk)
+        except User.DoesNotExist:
+            return api_error('用户不存在', status=404)
+
+        if str(request.user.id) == str(pk):
+            return api_error('不能删除当前登录的管理员账号', status=400)
+
+        uid = str(pk)
+        username = user.username or user.phone or uid
+
+        # 清理 IM 相关以 user_id 字符串记录的关联数据
+        UserCache.objects.filter(user_id=uid).delete()
+        UserPunishment.objects.filter(user_id=uid).delete()
+        MessageReport.objects.filter(Q(reporter_id=uid) | Q(reported_user_id=uid)).delete()
+
+        # 删除用户，Django 级联删除其他 FK 关联数据
+        user.delete()
+
+        log_action(request.user, 'delete_user', 'user', uid,
+                   f'删除用户: {username}', request)
+        return api_response({'message': '用户已删除'})
 
 
 class AdminUserRoleView(APIView):

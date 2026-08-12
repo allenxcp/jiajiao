@@ -75,6 +75,7 @@
           <el-button size="small" v-else @click.stop="unmute(row)">解禁</el-button>
           <el-button size="small" type="danger" v-if="!row.is_banned" @click.stop="ban(row)">封禁</el-button>
           <el-button size="small" type="success" v-else @click.stop="unban(row)">解封</el-button>
+          <el-button size="small" type="danger" plain @click.stop="remove(row)">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -189,6 +190,21 @@ async function unban(row: any) {
     ElMessage.success('已解封')
   } catch (e: any) {
     ElMessage.error(e?.response?.data?.message || '操作失败')
+  }
+}
+
+async function remove(row: any) {
+  try {
+    await ElMessageBox.confirm(
+      `确认删除用户「${row.real_name || row.username || row.user_id || row.id}」？删除后将清除该用户的所有信息，不可恢复。`,
+      '删除用户',
+      { type: 'error', confirmButtonText: '确认删除', cancelButtonText: '取消' }
+    )
+    await request.delete(`/admin/users/${row.id}/`)
+    ElMessage.success('用户已删除')
+    loadPage(page.value)
+  } catch (e: any) {
+    if (e !== 'cancel' && e !== 'close') ElMessage.error(e?.response?.data?.message || '操作失败')
   }
 }
 
