@@ -37,7 +37,11 @@ class AdminUserView(APIView):
 
         qs = User.objects.all().select_related('teacher_profile')
         if keyword:
-            qs = qs.filter(Q(phone__contains=keyword) | Q(id__contains=keyword))
+            qs = qs.filter(
+                Q(phone__contains=keyword) |
+                Q(id__contains=keyword) |
+                Q(username__contains=keyword)
+            )
         if role:
             qs = qs.filter(role=role)
         if status:

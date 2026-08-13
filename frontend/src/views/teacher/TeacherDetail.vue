@@ -130,15 +130,23 @@
             <!-- Experience Images -->
             <section class="section-card" v-if="teacher.exp_images && teacher.exp_images.length">
               <h2 class="section-title">教学成果</h2>
-              <div class="images-grid">
-                <img 
-                  v-for="(img, index) in teacher.exp_images" 
-                  :key="index" 
-                  :src="img" 
-                  class="exp-image"
-                  :alt="'教学成果' + (index + 1)"
-                />
-              </div>
+              <el-carousel
+                :interval="4000"
+                arrow="always"
+                indicator-position="outside"
+                height="320px"
+                class="exp-carousel"
+                trigger="click"
+              >
+                <el-carousel-item v-for="(img, index) in teacher.exp_images" :key="index">
+                  <img
+                    :src="img"
+                    class="exp-carousel-image"
+                    :alt="'教学成果' + (index + 1)"
+                    @click="openImagePreview(index)"
+                  />
+                </el-carousel-item>
+              </el-carousel>
             </section>
 
             <!-- Schedule -->
@@ -277,6 +285,42 @@
         </div>
       </div>
     </div>
+
+    <!-- Image Preview Modal -->
+    <div v-if="showImagePreview" class="image-preview-overlay" @click.self="closeImagePreview" @wheel.prevent="handlePreviewWheel">
+      <button class="preview-close" @click="closeImagePreview">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <button v-if="teacher.exp_images.length > 1" class="preview-nav preview-prev" @click.stop="prevPreviewImage">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <div class="preview-content" @mousedown.prevent="startPan" @mousemove="onPan" @mouseup="endPan" @mouseleave="endPan">
+        <img
+          :src="teacher.exp_images[previewIndex]"
+          class="preview-image"
+          :alt="'教学成果' + (previewIndex + 1)"
+          :style="previewImageStyle"
+          @click.stop="toggleZoom"
+          draggable="false"
+        />
+        <div class="preview-toolbar">
+          <button class="toolbar-btn" @click.stop="zoomOut" title="缩小">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+          </button>
+          <span class="zoom-level">{{ Math.round(previewScale * 100) }}%</span>
+          <button class="toolbar-btn" @click.stop="zoomIn" title="放大">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+          </button>
+          <button class="toolbar-btn" @click.stop="toggleFullscreen" title="全屏">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+          </button>
+        </div>
+        <div class="preview-counter">{{ previewIndex + 1 }} / {{ teacher.exp_images.length }}</div>
+      </div>
+      <button v-if="teacher.exp_images.length > 1" class="preview-nav preview-next" @click.stop="nextPreviewImage">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
+    </div>
     </template>
   </div>
 </template>
@@ -309,6 +353,17 @@ const booking = ref(false)
 const bookedSlots = ref<string[]>([])
 const loadingSlots = ref(false)
 
+const showImagePreview = ref(false)
+const previewIndex = ref(0)
+const previewScale = ref(1)
+const previewOffsetX = ref(0)
+const previewOffsetY = ref(0)
+const isPanning = ref(false)
+const panStartX = ref(0)
+const panStartY = ref(0)
+const panLastX = ref(0)
+const panLastY = ref(0)
+
 const periods = ['上午', '下午', '晚上']
 const days = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
 
@@ -325,6 +380,104 @@ function getDayName(dateValue: string | Date): string {
   const dayIndex = date.getDay()
   return dayNames[dayIndex]
 }
+
+function openImagePreview(index: number) {
+  previewIndex.value = index
+  previewScale.value = 1
+  previewOffsetX.value = 0
+  previewOffsetY.value = 0
+  showImagePreview.value = true
+}
+
+function closeImagePreview() {
+  showImagePreview.value = false
+  previewScale.value = 1
+  previewOffsetX.value = 0
+  previewOffsetY.value = 0
+  exitFullscreen()
+}
+
+function prevPreviewImage() {
+  if (!teacher.value?.exp_images?.length) return
+  previewIndex.value = (previewIndex.value - 1 + teacher.value.exp_images.length) % teacher.value.exp_images.length
+  resetZoom()
+}
+
+function nextPreviewImage() {
+  if (!teacher.value?.exp_images?.length) return
+  previewIndex.value = (previewIndex.value + 1) % teacher.value.exp_images.length
+  resetZoom()
+}
+
+function resetZoom() {
+  previewScale.value = 1
+  previewOffsetX.value = 0
+  previewOffsetY.value = 0
+}
+
+function zoomIn() {
+  previewScale.value = Math.min(previewScale.value * 1.25, 5)
+}
+
+function zoomOut() {
+  previewScale.value = Math.max(previewScale.value / 1.25, 0.5)
+  if (previewScale.value <= 1) {
+    previewOffsetX.value = 0
+    previewOffsetY.value = 0
+  }
+}
+
+function toggleZoom() {
+  if (previewScale.value > 1) {
+    resetZoom()
+  } else {
+    previewScale.value = 2
+  }
+}
+
+function handlePreviewWheel(e: WheelEvent) {
+  if (e.deltaY < 0) {
+    zoomIn()
+  } else {
+    zoomOut()
+  }
+}
+
+function startPan(e: MouseEvent) {
+  if (previewScale.value <= 1) return
+  isPanning.value = true
+  panStartX.value = e.clientX - previewOffsetX.value
+  panStartY.value = e.clientY - previewOffsetY.value
+}
+
+function onPan(e: MouseEvent) {
+  if (!isPanning.value) return
+  previewOffsetX.value = e.clientX - panStartX.value
+  previewOffsetY.value = e.clientY - panStartY.value
+}
+
+function endPan() {
+  isPanning.value = false
+}
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {})
+  } else {
+    document.exitFullscreen().catch(() => {})
+  }
+}
+
+function exitFullscreen() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {})
+  }
+}
+
+const previewImageStyle = computed(() => ({
+  transform: `translate(${previewOffsetX.value}px, ${previewOffsetY.value}px) scale(${previewScale.value})`,
+  cursor: previewScale.value > 1 ? (isPanning.value ? 'grabbing' : 'grab') : 'zoom-in'
+}))
 
 const availableTimeSlots = computed(() => {
   const dates = selectedDates.value || []
@@ -749,17 +902,36 @@ async function makeAppointment() {
   border-radius: 20px;
   font-size: 14px;
 }
-.images-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+.exp-carousel {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f9fafb;
 }
-.exp-image {
-  width: calc(50% - 6px);
-  height: 150px;
-  object-fit: cover;
-  border-radius: 10px;
+.exp-carousel :deep(.el-carousel__arrow) {
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
 }
+.exp-carousel :deep(.el-carousel__indicator) {
+  padding: 6px 4px;
+}
+.exp-carousel :deep(.el-carousel__button) {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d1d5db;
+}
+.exp-carousel :deep(.el-carousel__indicator.is-active .el-carousel__button) {
+  background: #eb4743;
+}
+.exp-carousel-image {
+   width: 100%;
+   height: 100%;
+   cursor: zoom-in;
+   object-fit: contain;
+ }
+ .exp-carousel :deep(.el-carousel__container) {
+   height: 320px;
+ }
 .time-table-wrapper {
   width: 100%;
   overflow-x: auto;
@@ -1357,5 +1529,123 @@ async function makeAppointment() {
   .teacher-price-box {
     width: 100%;
   }
+}
+
+/* Image Preview Modal */
+.image-preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.preview-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.preview-image {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  transition: transform 0.15s ease-out;
+  transform-origin: center center;
+  user-select: none;
+}
+.preview-toolbar {
+  position: relative;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  backdrop-filter: blur(4px);
+  z-index: 10;
+}
+.toolbar-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.toolbar-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+.zoom-level {
+  min-width: 48px;
+  text-align: center;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+}
+.preview-counter {
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+.preview-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.preview-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+.preview-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.preview-nav:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+.preview-prev {
+  left: 24px;
+}
+.preview-next {
+  right: 24px;
+}
+@media (max-width: 768px) {
+  .preview-prev { left: 12px; }
+  .preview-next { right: 12px; }
+  .preview-close { top: 12px; right: 12px; }
 }
 </style>

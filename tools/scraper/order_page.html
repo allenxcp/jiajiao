@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>å®¶æè®¢å -ãç¬å°å®¶æå®ç½ãåäº¬å®¶æç½ å¨å½è¿éä¸å¯¹ä¸ä¸é¨å®¶æè¾å¯¼ï¼å®¶æé¢çº¦å¹³å°</title>
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport"
+          content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="utf-8">
+    <meta name="author" content="åäº¬å¤§å­¦çå®¶æèç">
+    <meta name="site_name" content="åäº¬å¤§å­¦çå®¶æèç">
+    <meta name="copyright" content="åäº¬å¤§å­¦çå®¶æèç">
+    <meta name="keywords" content="å®¶æ,å®¶æç½,åäº¬å®¶æ,åäº¬å®¶æç½,åäº¬ä¸å¯¹ä¸,ä¸å¯¹ä¸,ä¸å¯¹ä¸è¾å¯¼,ä¸å¯¹ä¸ä¸é¨,å®¶æå¹³å°,å®¶æèç,å¤§å­¦çå®¶æ,å®¶æèå¸,å®¶æå¼è,å®¶æè¾å¯¼,ä¸é¨å®¶æ,å¨çº¿å®¶æ,åäº¬å¤§å­¦çå®¶æèç,ç¬å°å®¶æ">
+    <meta name="description" content="å®¶æé¢çº¦å¹³å°ââç¬å°å®¶ææ¯åäº¬å®¶æç¬¬ä¸æ¹å¹³å°ï¼ä¸ºæ¨æä¾ä¸å¯¹ä¸å®¶ææå¡ãåä¸å¤§å­¦çï¼æ°åä¸èèå¸èµæºãåäº¬å®¶æï¼ç¬å°å®¶æï¼ç¬å°åäº¬å®¶æï¼åäº¬å¤§å­¦çå®¶æèçã">
+
+    <!-- <link rel="stylesheet" href="./css/bootstrap.css"> -->
+    <link rel="stylesheet" href="./css/header.css">
+    <link rel="stylesheet" href="./css/footer.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/student-card.css">
+    <style>
+        /* å¨å±æ ·å¼ */
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            color: #333;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* å¤´é¨æ ·å¼ */
+        .header {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* ä¸»åå®¹åºæ ·å¼ */
+        .main-content {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        /* é¡¶é¨èæ¯å¾ */
+        .hero-section {
+            background-image: url('assets/images/hero_bg.png');
+            background-size: cover;
+            background-position: center;
+            height: 200px;
+            position: relative;
+        }
+
+        .notification-count {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #ff9900;
+            color: white;
+            border-radius: 10px;
+            padding: 2px 8px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* é¢åå±å¯¼èª - æ èæ¯è² */
+        .breadcrumb-nav {
+            padding: 10px 0;
+            background-color: transparent;
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* åå¹¶çå¤§ç°è²æ¡æ ·å¼ - å·¦å³ç¼©è¿ */
+        .user-center-card {
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            padding: 16px;
+            margin-left: 20px;
+            margin-right: 20px;
+        }
+
+        /* ç¨æ·ä¿¡æ¯é¨å */
+        .user-info-section {
+            background-color: #f5f5f5;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        /* å¤´åå®¹å¨ */
+        .avatar-container {
+            margin-right: 20px;
+        }
+
+        /* ç¨æ·å¤´å */
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        /* ç¨æ·è¯¦æ - å¢å¤§å­ä½ */
+        .user-details {
+            flex: 1;
+        }
+
+        .user-details h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+            display: inline-block;
+            color: #333;
+        }
+
+        .user-details p {
+            margin: 8px 0;
+            color: #666;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        /* å·²å®åæ ç­¾ */
+        .certified-badge {
+            background-color: #e74c3c;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-left: 8px;
+        }
+
+        /* åå²çº¿ */
+        .divider {
+            height: 1px;
+            background-color: #e0e0e0;
+            margin: 16px;
+        }
+
+        /* åè½å¯¼èªé¨å */
+        .function-nav-section {
+            background-color: #f5f5f5;
+            padding: 16px;
+        }
+
+        .function-nav-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .function-nav-section li {
+            text-align: center;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .function-nav-section a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #333;
+            text-decoration: none;
+        }
+
+        /* åè½å¾æ  - å¢å¤§å°ºå¯¸ */
+        .function-nav-icon {
+            width: 32px;
+            height: 32px;
+            margin-bottom: 8px;
+        }
+
+        .nav-text {
+            font-size: 16px;
+            color: #666;
+        }
+
+        /* åå®¹åºåæ ·å¼ - æ èæ¯è² */
+        .content-section {
+            background: none;
+            padding: 0;
+            margin-bottom: 40px;
+        }
+
+        /* ç­é¨åå¸æ ·å¼ - ç½è²èæ¯æ¡ */
+        .hot-cities {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 40px;
+        }
+
+        .hot-cities h5 {
+            font-size: 15px;
+            margin-bottom: 15px;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .more-link {
+            font-size: 12px;
+            color: #666;
+            text-decoration: none;
+        }
+
+        .city-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .city-item {
+            padding: 8px 0;
+            text-align: center;
+            font-size: 13px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .city-item:hover {
+            color: #1e88e5;
+        }
+
+        /* åè½å¯¼èªæ ·å¼ */
+        .function-nav {
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer h5 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .footer ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer li {
+            margin-bottom: 8px;
+        }
+
+        .footer a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .footer a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* ç§»é¤åèé¡µèæ ·å¼ï¼ä½¿ç¨CSSæä»¶ä¸­å®ä¹çå¨å±æ ·å¼ */
+
+        /* éèé»è®¤çä¾§è¾¹æ æ ·å¼ï¼ä½¿ç¨å¨å±æ ·å¼ */
+        .user_center .sidebar {
+            display: none;
+        }
+
+        /* ååºå¼è®¾è®¡ */
+        @media (max-width: 768px) {
+            .function-nav ul {
+                flex-wrap: wrap;
+            }
+
+            .function-nav li {
+                width: 33.33%;
+                margin-bottom: 15px;
+            }
+
+            .city-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+    <script src="./js/global.js"></script>
+<script src="js/global.js"></script></head>
+<body>
+<!-- å¤´é¨å¯¼èª -->
+<header class="header">
+    <div class="container">
+        <div class="nav-container">
+            <div class="left-section">
+                <div class="logo">
+                    <img src="./assets/images/logo.jpg" alt="logo" />
+                    <div class="logo-info">
+                        <span class="logo-text">å®¶æé¢çº¦å¹³å°</span>
+                        <span class="logo-url">www.jjunionedu.com</span>
+                    </div>
+                </div>
+
+                <div class="show-city">
+                    <span class="location" id="city-display"></span>
+                    <span class="change-location"><a href="#">ãåæ¢åå¸ã</a></span>
+                </div>
+            </div>
+
+            <!-- ç§»å¨ç«¯èååæ¢æé® -->
+            <div class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <!-- å³ä¾§ï¼ä¸ä¸ä¸¤æ  -->
+            <div class="right-section">
+                <!-- ä¸æ ï¼åè½æé®åºå -->
+                <div class="auth-buttons">
+                    <a href="beixuan.html" class="btn-bx">
+                        å¤é
+                        <span class="badge">1</span>
+                    </a>
+                    <a href="./teacher_login.html" class="head-btn">æåæ³¨å/ç»å½</a>
+                    <a href="./education_news.html" class="head-btn">æè²èµè®¯</a>
+                </div>
+
+                <!-- ä¸æ ï¼å¯¼èªèå -->
+                <nav class="nav-menu">
+                    <ul>
+                        <li><a href="./index.html">é¦é¡µ</a></li>
+                        <li><a href="./fast_find_tutor.html">å¿«éè¯·å®¶æ</a></li>
+                        <li><a href="./teacher_library.html">æååº</a></li>
+                        <li><a href="./zuojiajiao.html">åå®¶æ</a></li>
+                        <li><a href="#" class="active">å®¶æè®¢å</a></li>
+                        <li><a href="./user_center.html">ä¸ªäººä¸­å¿</a></li>
+                        <li><a href="./help_center.html">å¸®å©ä¸­å¿</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="mobile-menu-container" id="mobile-menu-container">
+    <div class="mobile-nav-menu">
+        <ul>
+            <li><a href="./index.html">é¦é¡µ</a></li>
+            <li><a href="./fast_find_tutor.html">å¿«éè¯·å®¶æ</a></li>
+            <li><a href="./teacher_library.html">æååº</a></li>
+            <li><a href="./zuojiajiao.html">åå®¶æ</a></li>
+            <li><a href="#" class="active">å®¶æè®¢å</a></li>
+            <li><a href="./user_center.html">ä¸ªäººä¸­å¿</a></li>
+            <li><a href="./help_center.html">å¸®å©ä¸­å¿</a></li>
+        </ul>
+    </div>
+
+    <div class="mobile-auth-section">
+        <a href="beixuan.html" class="nav-menu-btn btn-special">
+            å¤é
+            <span class="badge">1</span>
+        </a>
+        <a href="teacher_register.html" class="nav-menu-btn">æåæ³¨å/ç»å½</a>
+        <a href="./education_news.html" class="nav-menu-btn">æè²èµè®¯</a>
+    </div>
+</div>
+<div class="menu-overlay" id="menu-overlay"></div>
+
+<!-- é¡¶é¨èæ¯å¾ -->
+<div class="hero-section">
+<!--    <div class="notification-count">557</div>-->
+</div>
+
+<!-- é¢åå±å¯¼èª -->
+<div class="container">
+    <div class="breadcrumb-nav">
+        å®¶æé¢çº¦å¹³å° > å®¶æè®¢å
+    </div>
+</div>
+
+<!-- ä¸»åå®¹åº -->
+<div class="container main-content">
+    <div class="row">
+        <!-- å·¦ä¾§åå®¹åº -->
+        <div class="col-md-8">
+            <!-- ç­éåå®¹åºå -->
+            <div style="background-color: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);">
+                <!-- ç­é¨åç±» -->
+                <div style="margin-bottom: 15px;">
+                    <span style="font-size: 16px; color: #333; margin-bottom: 15px; display: block;">ç­é¨åç±»ï¼</span>
+                    <div id="categoryContainer" style="display: grid; grid-template-columns: repeat(8, 1fr); gap: 15px 20px;">
+                        <!-- åç±»å°éè¿JavaScriptå¨æå è½½ -->
+                    </div>
+                </div>
+                
+                <script>
+                    // å®ä¹orderTypeå½æ°ï¼ç´æ¥å¨é¡µé¢ä¸­å®ç°
+                    async function orderType(city) {
+                        const url = "https://wlrl.jjunionedu.com/app/index.php";
+                        const timestamp = Date.now().toString(); // JS æ¶é´æ³ (æ¯«ç§)
+                        const nostr = Math.floor(Math.random() * (1000 - 100) + 100).toString(); // çæ 100-999 çéæºæ°
+                        const sign = "asadasd";
+
+                        const formData = new URLSearchParams();
+                        formData.append("i", "2");
+                        formData.append("v", "1.0");
+                        formData.append("from", "website");
+                        formData.append("c", "entry");
+                        formData.append("a", "website");
+                        formData.append("m", "zh_tcwq");
+                        formData.append("sign", sign);
+                        formData.append("cityname", city);
+                        formData.append("timestamp", timestamp);
+                        formData.append("nostr", nostr);
+                        formData.append("do", "Type");
+
+                        try {
+                            const response = await fetch(url, {
+                                method: "POST",
+                                body: formData,
+                            });
+
+                            if (!response.ok) {
+                                console.error("è¯·æ±å¤±è´¥:", response.statusText);
+                                return { error: response.statusText };
+                            }
+
+                            const result = await response.json();
+                            return result;
+
+                        } catch (error) {
+                            console.error("è¯·æ±å¼å¸¸:", error);
+                            // è¿åæ¨¡ææ°æ®ä½ä¸ºå¤ç¨
+                            return {
+                                data: [
+                                    { id: "1", type_name: "ä½å®¶å®¶æ" },
+                                    { id: "2", type_name: "å°å­¦è¯­æ" },
+                                    { id: "3", type_name: "åä¸­è¯­æ" },
+                                    { id: "4", type_name: "é«ä¸­è¯­æ" },
+                                    { id: "5", type_name: "å°å­¦æ°å­¦" },
+                                    { id: "6", type_name: "åä¸­æ°å­¦" },
+                                    { id: "7", type_name: "é«ä¸­æ°å­¦" },
+                                    { id: "8", type_name: "å°å­¦è±è¯­" },
+                                    { id: "9", type_name: "åä¸­è±è¯­" },
+                                    { id: "10", type_name: "é«ä¸­è±è¯­" }
+                                ]
+                            };
+                        }
+                    }
+                    
+                    // è·åç­é¨åç±»æ°æ®
+                    async function loadCategories() {
+                        try {
+                            // ä»localStorageè·åå½ååå¸ï¼å¦ææ²¡æåä½¿ç¨é»è®¤å¼
+                            let currentCity = 'åäº¬';
+                            const storeInfoStr = localStorage.getItem('store_info');
+                            if (storeInfoStr) {
+                                const storeInfo = JSON.parse(storeInfoStr);
+                                if (storeInfo && storeInfo.data && storeInfo.data.store_info && storeInfo.data.store_info.city) {
+                                    currentCity = storeInfo.data.store_info.city;
+                                }
+                            }
+                            
+                            // è°ç¨orderTypeæ¹æ³è·ååç±»æ°æ®
+                            const result = await orderType(currentCity);
+                            
+                            // æ£æ¥ååºæ°æ®
+                            const categories = result && Array.isArray(result) ? result : (result && result.data ? result.data : []);
+                            if (categories && categories.length > 0) {
+                                const categoryContainer = document.getElementById('categoryContainer');
+                                categoryContainer.innerHTML = '';
+                                
+                                // æ·»å "ä¸é"éé¡¹
+                                const unlimitedDiv = document.createElement('div');
+                                unlimitedDiv.style.cssText = 'font-size: 14px; color: #52c41a; background-color: #f6ffed; padding: 8px 0; text-align: center; cursor: pointer; transition: color 0.2s;';
+                                unlimitedDiv.textContent = 'ä¸é';
+                                unlimitedDiv.dataset.typeId = '';
+                                categoryContainer.appendChild(unlimitedDiv);
+                                
+                                // æ·»å åç±»éé¡¹
+                                categories.forEach(category => {
+                                    if (category && category.type_name) {
+                                        const categoryDiv = document.createElement('div');
+                                        categoryDiv.style.cssText = 'font-size: 14px; color: #666; background-color: white; padding: 8px 0; text-align: center; cursor: pointer; transition: color 0.2s;';
+                                        categoryDiv.textContent = category.type_name;
+                                        categoryDiv.dataset.typeId = category.id || '';
+                                        categoryContainer.appendChild(categoryDiv);
+                                    }
+                                });
+                                
+                                // æ·»å ç¹å»äºä»¶
+                                const categoryItems = categoryContainer.querySelectorAll('div');
+                                categoryItems.forEach(item => {
+                                    item.addEventListener('click', function() {
+                                        // ç§»é¤ææé¡¹çéä¸­ç¶æ
+                                        categoryItems.forEach(cat => {
+                                            cat.style.color = '#666';
+                                            cat.style.backgroundColor = 'white';
+                                        });
+                                        // è®¾ç½®å½åé¡¹ä¸ºéä¸­ç¶æ
+                                        this.style.color = '#52c41a';
+                                        this.style.backgroundColor = '#f6ffed';
+                                        
+                                        // è·ååç±»ID
+                                        const typeId = this.dataset.typeId;
+                                        
+                                        // è·åæç´¢æ¡åå®¹ - ä½¿ç¨IDéæ©å¨æ´å¯é 
+                                        const searchInput = document.getElementById('searchInput');
+                                        const keywords = searchInput ? searchInput.value.trim() : '';
+                                        
+                                        // æ§è¡ç­éï¼éç½®type2_id
+                                        renderStudents(1, typeId, keywords, ''); // éç½®ä¸ºç¬¬ä¸é¡µï¼æ¸é¤ä¹åçtype2_id
+                                    });
+                                });
+                                
+                                // è§¦ååç±»å è½½å®æäºä»¶
+                                const event = new CustomEvent('categoriesLoaded');
+                                document.dispatchEvent(event);
+                            }
+                        } catch (error) {
+                            console.error('å è½½åç±»å¤±è´¥:', error);
+                        }
+                    }
+                    
+                    // é¡µé¢å è½½æ¶è·ååç±»æ°æ®
+                    document.addEventListener('DOMContentLoaded', loadCategories);
+                </script>
+                
+                <!-- æ¬åå¼¹åºæ¡æ ·å¼ -->
+                <style>
+                    .category-tooltip {
+                        position: absolute;
+                        background-color: white;
+                        border: 1px solid #52c41a;
+                        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+                        padding: 10px;
+                        z-index: 1000;
+                        min-width: 600px; /* ç¡®ä¿æ¯è¡è½æ¾ç¤º11ä¸ªç§ç® */
+                        white-space: normal;
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 8px;
+                    }
+                    
+                    .category-tooltip span {
+                        display: inline-block;
+                        padding: 2px 8px;
+                        margin: 0 4px 4px 0;
+                        font-size: 13px;
+                        color: #666;
+                        cursor: pointer;
+                        background-color: #f5f5f5;
+                        border-radius: 3px;
+                    }
+                    
+                    .category-tooltip span:hover {
+                        background-color: #e8f5e9;
+                        color: #52c41a;
+                    }
+                </style>
+                
+                <!-- å¼å¥æ¬åäºä»¶å¤çèæ¬ -->
+                <script src="./js/category-tooltip.js"></script>
+                
+                <!-- æåºæ¹å¼ -->
+                <div style="margin-bottom: 15px;">
+                    <span style="font-size: 16px; color: #333; margin-right: 15px;">æåºæ¹å¼ï¼</span>
+                    <span style="display: inline-block; font-size: 14px; color: #52c41a; margin-right: 20px; cursor: pointer;">ææ°åå¸</span>
+                </div>
+                
+                <!-- å³é®è¯æç´¢ -->
+                <div>
+                    <span style="font-size: 16px; color: #333; margin-right: 15px;">å³é®è¯æç´¢ï¼</span>
+                    <input id="searchInput" type="text" placeholder="è¯·è¾å¥è®¢åä¿¡æ¯æç´¢" style="width: 300px; padding: 8px 12px; border: 1px solid #e8e8e8; border-radius: 4px; font-size: 14px; margin-right: 10px;">
+                    <button id="searchButton" style="padding: 8px 20px; background-color: #52c41a; color: white; border: none; border-radius: 4px; font-size: 14px; cursor: pointer;">æç´¢</button>
+                </div>
+                
+                <script>
+                    // æç´¢æé®ç¹å»äºä»¶
+                    document.getElementById('searchButton').addEventListener('click', function() {
+                        // è·åæç´¢å³é®è¯
+                        const searchInput = document.getElementById('searchInput');
+                        const keywords = searchInput.value.trim();
+                        
+                        // è·åå½åéä¸­çåç±»ID
+                        const selectedCategory = document.querySelector('#categoryContainer div[style*="color: #52c41a"]');
+                        const typeId = selectedCategory ? selectedCategory.dataset.typeId : '';
+                        
+                        // è·åå½åçtype2_id
+                        const type2Id = window.currentType2 || '';
+                        
+                        // æ§è¡æç´¢ - éæ°è°ç¨APIå¹¶ä¼ éå³é®è¯åæ°
+                        // keywordså°éè¿renderStudentså½æ°ä¸­çfilterParamsä¼ éç»getStudentsListå½æ°
+                        // ç¶åå¨getStudentsListä¸­ä½ä¸ºparams.keywordsæ·»å å°APIè¯·æ±ä¸­
+                        renderStudents(1, typeId, keywords, type2Id); // éç½®ä¸ºç¬¬ä¸é¡µ
+                    });
+                    
+                    // æç´¢æ¡åè½¦äºä»¶
+                    document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                        if (e.key === 'Enter') {
+                            document.getElementById('searchButton').click();
+                        }
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+
+    <section class="tz-container">
+<!--        <div class="tz-header">-->
+<!--            <div class="tz-header-left">-->
+<!--                <div class="tz-header-dot"></div>-->
+<!--                <span class="tz-header-title">å­¦ååº</span>-->
+<!--                <span class="tz-header-subtitle">ææ°éæ±</span>-->
+<!--            </div>-->
+<!--            <a href="#" class="tz-header-more">æ¥çæ´å¤</a>-->
+<!--        </div>-->
+    
+        <div class="student-cards-grid" id="studentCards" style="margin-top: 30px;">
+        </div>
+    </section>
+
+</div>
+</div>
+</div>
+
+<!-- å³ä¾§æµ®çª -->
+<div class="sidebar">
+    <!-- æºè½å®¢ææµ®çª -->
+<!--    <div class="scan-module">-->
+<!--        <div class="side-qr-code">-->
+<!--            <img class="qr-pattern" src="assets/images/kefu.svg" style="width: 50px; height: 50px;"></img>-->
+<!--        </div>-->
+<!--        <p class="scan-text">æºè½å®¢æ</p>-->
+<!--        <p class="scan-text">287ä¸ºæ¨æå¡</p>-->
+<!--    </div>-->
+
+    <!-- æ«ä¸æ«æ¨¡å -->
+    <div class="scan-module">
+            <div class="side-qr-code">
+                <img class="qr-pattern" id="contact-qr-code" src=""></img>
+            </div>
+            <p class="scan-text">å¾®ä¿¡å¨è¯¢</p>
+        </div>
+
+    <!-- åå°é¡¶é¨æé®å®¹å¨ -->
+    <div class="back-to-top-container">
+        <button class="back-to-top" id="backToTop">
+            <div class="arrow-up"></div>
+        </button>
+    </div>
+</div>
+
+<!-- Footer -->
+<!-- åæçfooterå·²ç§»é¤ï¼æ¹ä¸ºå¼å¥å¬å±åºé¨ç»ä»¶ -->
+<script src="./js/common-footer.js"></script>
+<script>
+    // é¡µé¢å è½½å®æåæ¸²æå¬å±åºé¨
+    document.addEventListener('DOMContentLoaded', function() {
+        renderCommonFooter();
+    });
+</script>
+
+<!-- <script src="./js/bootstrap.bundle.js"></script> -->
+<script src="./js/common.js"></script>
+<script src="./js/api_call.js"></script>
+<script>
+    // å­¦åè¯¦ææ¥çå½æ°
+    function viewStudentDetails(studentId) {
+        const params = new URLSearchParams({ id: studentId });
+        window.location.href = `student-details.html?${params.toString()}`;
+    }
+    
+    // æ ¼å¼åå­¦åæè¿°ææ¬ï¼éå¶æ¾ç¤ºé¿åº¦
+    function formatStudentDescription(details) {
+        if (!details) return "ææ è¯¦ç»ä»ç»...";
+
+        let cleanDetails = details.replace(/\r?\n/g, ' ').replace(/\s+/g, ' ').trim();
+
+        if (cleanDetails.length > 80) {
+            cleanDetails = cleanDetails.substring(0, 80) + "...";
+        }
+
+        return cleanDetails;
+    }
+    
+
+    // æ¸²æå­¦åå¡ç
+    async function renderStudents(page = 1, type_id = '', keywords = '', type2_id = '') {
+        // ä¿å­å½åé¡µç åç­éæ¡ä»¶ï¼ç¨äºåé¡µæ§ä»¶ä½¿ç¨
+        window.currentPage = page;
+        window.currentType = type_id;
+        window.currentKeywords = keywords;
+        window.currentType2 = type2_id;
+        try {
+            // è°ç¨å¤é¨APIè·åå­¦ååè¡¨ï¼ä¼ éæ­£ç¡®çåæ°é¡ºåº
+            const filterParams = {};
+            if (type_id) filterParams.type_id = type_id;
+            if (keywords) filterParams.keywords = keywords;
+            if (type2_id) filterParams.type2_id = type2_id;
+            
+            const result = await getStudentsList(window.curr_cityname || "åäº¬å¸", page, 9, filterParams);
+            const students = result.students || [];
+            const totalCount = result.total || 0;
+            
+            // ä¿å­æ»æ°éå°å¨å±åéï¼ä¾åé¡µä½¿ç¨
+            window.studentList = { students, total: totalCount };
+            
+            const container = document.getElementById('studentCards');
+            container.innerHTML = ''; // æ¸ç©ºå®¹å¨
+
+            students.forEach(student => {
+                // åå»ºå¡çåç´ 
+                const card = document.createElement('div');
+                card.className = 'student-card';
+                formattedDescription = formatStudentDescription(student.details);
+
+                // å¤çå¤´åæ¾ç¤º
+                const avatarContent = student.share_img
+                    ? `<img src="${student.share_img}" alt="${student.user_name}">`
+                    : student.user_name.charAt(0); // æ¾ç¤ºå§åé¦å­æ¯
+
+                // å¤çèªèµæ¾ç¤º
+                const salaryText = student.salary === '0.00'
+                    ? 'å¾åå'
+                    : `${student.salary}å/å°æ¶`;
+
+                // å¤çå¡çç¶æï¼hot=2æ¾ç¤º"å·²å®æ"ï¼å¦åæ¾ç¤º"æèä¸­"
+                const cardStatus = (student.hot == 2 || student.hot === 2) ? 'å·²å®æ' : 'æèä¸­';
+                const statusClass = (student.hot == 2 || student.hot === 2) ? 'student-arranged' : 'student-recruiting';
+                
+                // è·ååå¸ç­åç§°
+                const cityName = window.curr_cityname || localStorage.getItem('current_city') || 'åäº¬å¸';
+                const cityShortName = cityName.replace('å¸', '');
+                
+                // å¡çåå®¹
+                card.innerHTML = `
+                    <div class="${statusClass}">${cardStatus}</div>
+                    <div class="order-banner">${cityShortName}è¯·å®¶æ</div>
+                    <div class="student-card-header">
+                        <div class="student-avatar">
+                            ${avatarContent}
+                        </div>
+                        <div class="student-info">
+                            <div class="student-name-section">
+                                <span class="student-name">${student.user_name}</span>
+                                <span class="student-id">è®¢åç¼å· ${student.id}</span>
+                            </div>
+                            
+                            <div class="student-tags">
+                                <span class="student-tag orange">${student.type_name}</span>
+                                <span class="student-tag teal">${student.type2_name}</span>
+                            </div>
+                            <div class="student-salary">èªèµ: ${salaryText}</div>
+                        </div>
+                    </div>
+                    <div class="student-description">${formattedDescription}</div>
+                    <div class="student-time">åå¸æ¶é´: ${student.time ? timestampToRelativeTime(student.time) : student.readable_time}</div>
+                    <button class="student-detail-button" onclick=viewStudentDetails('${student.id}')>æ¥çè¯¦æ</button>
+                `;
+
+                container.appendChild(card);
+            });
+
+            // æ¸²æåé¡µæ§ä»¶
+            renderPagination(page, students);
+        } catch (error) {
+            console.error('è·åå­¦ååè¡¨å¤±è´¥:', error);
+        }
+    }
+
+    // æ¸²æåé¡µæ§ä»¶
+    function renderPagination(page, students) {
+        const container = document.getElementById('studentCards');
+        // åå»ºåé¡µå®¹å¨
+        const pagination = document.createElement('div');
+        pagination.className = 'pagination';
+        pagination.innerHTML = `
+            <div class="pagination-simple">
+                <button class="pagination-btn prev-btn">ä¸ä¸é¡µ</button>
+                <button class="pagination-btn next-btn">ä¸ä¸é¡µ</button>
+            </div>
+        `;
+        
+        // æ·»å åé¡µæ ·å¼
+        const style = document.createElement('style');
+        style.textContent = `
+            .pagination {
+                margin-top: 40px;
+                display: flex;
+                justify-content: center;
+                padding-bottom: 30px;
+            }
+            .pagination-simple {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .pagination-btn {
+                padding: 6px 10px;
+                border: 1px solid #e8e8e8;
+                background-color: white;
+                color: #333;
+                cursor: pointer;
+                border-radius: 4px;
+                font-size: 14px;
+                transition: all 0.3s;
+            }
+            .pagination-btn:hover:not(:disabled) {
+                border-color: #52c41a;
+                color: #52c41a;
+            }
+            .pagination-btn:disabled {
+                cursor: not-allowed;
+                opacity: 0.5;
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // å¨æ·»å æ°çåé¡µæ§ä»¶åï¼åç§»é¤å·²å­å¨çåé¡µæ§ä»¶
+        const existingPagination = container.parentNode.querySelector('.pagination');
+        if (existingPagination) {
+            container.parentNode.removeChild(existingPagination);
+        }
+        // å°åé¡µæ§ä»¶æ·»å å°é¡µé¢
+        container.parentNode.appendChild(pagination);
+        
+        const prevBtn = pagination.querySelector('.prev-btn');
+        const nextBtn = pagination.querySelector('.next-btn');
+        
+        // æ´æ°åé¡µæé®ç¶æ
+        function updatePaginationButtons(currentPage, hasMoreData) {
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = !hasMoreData; // å¦ææ²¡ææ´å¤æ°æ®åç¦ç¨ä¸ä¸é¡µæé®
+        }
+        
+        // åå§åæ¶æ´æ°æé®ç¶æ
+        // åºäºå½åé¡µæ°æ®æ°éå¤æ­æ¯å¦æä¸ä¸é¡µï¼è¿å9æ¡æ°æ®è¯´ææä¸ä¸é¡µï¼è¿åå°äº9æ¡è¯´ææ²¡æä¸ä¸é¡µ
+        const hasMoreData = students.length >= 9;
+        updatePaginationButtons(page, hasMoreData);
+        
+        // è·åå½åéä¸­çåç±»åæç´¢å³é®è¯
+        function getCurrentFilters() {
+            const selectedCategory = document.querySelector('#categoryContainer div[style*="color: #52c41a"]');
+            const typeId = selectedCategory ? selectedCategory.dataset.typeId : '';
+            const searchInput = document.getElementById('searchInput');
+            const keywords = searchInput ? searchInput.value.trim() : '';
+            const type2Id = window.currentType2 || '';
+            return { typeId, keywords, type2Id };
+        }
+        
+        // ä¸ä¸é¡µæé®äºä»¶
+        prevBtn.addEventListener('click', function() {
+            if (page > 1) {
+                const prevPage = page - 1;
+                const { typeId, keywords, type2Id } = getCurrentFilters();
+                renderStudents(prevPage, typeId, keywords, type2Id);
+            }
+        });
+
+        // ä¸ä¸é¡µæé®äºä»¶
+        nextBtn.addEventListener('click', function() {
+            // ç´æ¥è·³è½¬å°ä¸ä¸é¡µï¼åºäºæ°æ®æ°éå¤æ­æ¯å¦æä¸ä¸é¡µçé»è¾å¨updatePaginationButtonsä¸­å¤ç
+            const nextPage = page + 1;
+            const { typeId, keywords, type2Id } = getCurrentFilters();
+            renderStudents(nextPage, typeId, keywords, type2Id);
+        });
+    }
+    
+    // é¡µé¢å è½½å®æåæ¸²æå­¦åä¿¡æ¯
+    document.addEventListener('DOMContentLoaded', function() {
+        renderStudents(1, '', ''); // åå§æ¸²æï¼ä¸ä½¿ç¨ç­éåæ°
+    });
+    
+    // ä»ç¼å­è¯»åstore_infoå¹¶æ´æ°ç¨æ·ä¿¡æ¯
+    document.addEventListener('DOMContentLoaded', function() {
+        try {
+            // ä»localStorageè¯»åstore_info
+            const storeInfoStr = localStorage.getItem('store_info');
+            if (storeInfoStr) {
+                const storeInfo = JSON.parse(storeInfoStr);
+                // æ£æ¥æ°æ®ç»ææ¯å¦æ­£ç¡®ä¸ä¸ä¸ºç©º
+                if (storeInfo && storeInfo.data && storeInfo.data.store_info) {
+                    const storeData = storeInfo.data.store_info;
+
+                    // æ´æ°ç¨æ·å§å
+                    const userNameElement = document.querySelector('.user-details h3');
+                    if (userNameElement && storeData.store_name) {
+                        // ä¿çå·²å®åæ ç­¾ï¼åªæ´æ°å§å
+                        const certifiedBadge = userNameElement.querySelector('.certified-badge');
+                        userNameElement.textContent = storeData.store_name;
+                        if (certifiedBadge) {
+                            userNameElement.appendChild(certifiedBadge);
+                        }
+                    }
+
+                    // æ´æ°æåid - æ¹ä¸ºä½¿ç¨idå­æ®µ
+                    const teacherIdElement = document.querySelector('.user-details span[style*="margin-left: 20px"]');
+                    if (teacherIdElement && storeData.id) {
+                        teacherIdElement.textContent = `æåid: ${storeData.id}`;
+                    }
+
+                    // æ´æ°å¤´å
+                    const userAvatarElement = document.querySelector('.user-avatar');
+                    if (userAvatarElement && storeData.logo) {
+                        userAvatarElement.src = storeData.logo;
+                        userAvatarElement.alt = storeData.store_name || 'ç¨æ·å¤´å';
+                    }
+
+                    // æ´æ°å¹´çº§ä¸ä¸
+                    const schoolInfoElement = document.querySelector('.user-details p:first-of-type');
+                    if (schoolInfoElement && storeData.announcement) {
+                        // å¤ç|ç¬¦å·ï¼æ¿æ¢ä¸ºç©ºæ ¼
+                        const processedAnnouncement = storeData.announcement.replace(/\|/g, ' ');
+                        schoolInfoElement.textContent = processedAnnouncement;
+                    }
+
+                    // æ´æ°æé¿å­¦ç§ - ä½¿ç¨type_nameåtype2_nameæ¼æ¥ï¼å¹´çº§åç§ç®ä¹é´ä¸éè¦ç©ºæ ¼ï¼
+                    const subjectsElement = document.querySelector('.user-details p:last-of-type');
+                    if (subjectsElement) {
+                        const subjectParts = [];
+                        if (storeData.type_name) subjectParts.push(storeData.type_name);
+                        if (storeData.type2_name) subjectParts.push(storeData.type2_name);
+
+                        if (subjectParts.length > 0) {
+                            subjectsElement.textContent = `æé¿å­¦ç§: ${subjectParts.join('')}`;
+                        }
+                    }
+                }
+            }
+        } catch (error) {
+            console.error('è¯»åstore_infoå¤±è´¥:', error);
+        }
+    });
+    
+    // è®¢åå¡çå³ä¸è§æ¨ªå¹æ ·å¼
+    const bannerStyle = document.createElement('style');
+    bannerStyle.textContent = `
+        .order-banner {
+            position: absolute;
+            top: 0px;
+            right: 0px;
+            background-color: #3498db;
+            color: white;
+            padding: 5px 15px;
+            font-size: 12px;
+            font-weight: bold;
+            transform: none;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            white-space: nowrap;
+            text-align: center;
+            border-radius: 0 0 0 6px;
+            text-shadow: 0 1px 1px rgba(0,0,0,0.3);
+            letter-spacing: 0.5px;
+        }
+    `;
+    document.head.appendChild(bannerStyle);
+
+    // åå¸æ¾ç¤ºæ´æ°åè½
+    
+
+    // æ´æ°å³ä¾§æµ®çªäºç»´ç å¾ç
+    function updateSidebarQRCode() {
+        const qrCodeImg = document.getElementById('contact-qr-code');
+        if (qrCodeImg) {
+            qrCodeImg.src = window.be_city_contact_url;
+        }
+    }
+
+    // é¡µé¢å è½½æ¶æ´æ°åå¸æ¾ç¤ºåäºç»´ç 
+    document.addEventListener('DOMContentLoaded', function() {
+        updateCityDisplay();
+        updateSidebarQRCode();
+    });
+
+    // çå¬åå¸ååäºä»¶
+    window.addEventListener('cityChanged', function(event) {
+        updateCityDisplay();
+        updateSidebarQRCode();
+    });
+
+    // çå¬localStorageåå
+    window.addEventListener('storage', function(e) {
+        if (e.key === 'current_city' || e.key === 'curr_cityname') {
+            updateCityDisplay();
+            updateSidebarQRCode();
+        }
+    });
+
+    // ç»å½ç¶ææ£æµåUIå¨æåæ¢
+    document.addEventListener('DOMContentLoaded', function() {
+        function updateAuthButtons() {
+            try {
+                // æ£æ¥localStorageä¸­çstore_info
+                const storeInfoStr = localStorage.getItem('store_info');
+                let isLoggedIn = false;
+                
+                console.log('store_infoåå§å¼:', storeInfoStr);
+                
+                // æ´ä¸¥æ ¼çç»å½ç¶ææ£æ¥ï¼æ£æ¥stateæ¯å¦ä¸º2
+                if (storeInfoStr && storeInfoStr !== 'null' && storeInfoStr !== '{}') {
+                    try {
+                        const storeInfo = JSON.parse(storeInfoStr);
+                        // æ£æ¥stateæ¯å¦å­å¨ä¸ç­äº2ï¼æ¯ææ°å­åå­ç¬¦ä¸²ç±»åï¼
+                        if (storeInfo && storeInfo.data && storeInfo.data.store_info && 
+                            (storeInfo.data.store_info.state === 2 || storeInfo.data.store_info.state === '2')) {
+                            isLoggedIn = true;
+                            console.log('ç»å½ç¶æéªè¯æåï¼stateå¼:', storeInfo.data.store_info.state);
+                        } else {
+                            console.log('ç»å½ç¶æéªè¯å¤±è´¥ï¼stateå¼:', storeInfo.data?.store_info?.state);
+                        }
+                    } catch (jsonError) {
+                        console.error('è§£æstore_infoå¤±è´¥:', jsonError);
+                        // å°è¯å¤ç¨æ£æ¥æ¹å¼
+                        isLoggedIn = storeInfoStr && storeInfoStr.trim() !== '';
+                        console.log('ä½¿ç¨å¤ç¨æ£æ¥æ¹å¼ï¼isLoggedIn:', isLoggedIn);
+                    }
+                }
+                
+                if (isLoggedIn) {
+                    // å·²ç»å½ç¶æï¼æ´æ°æ¡é¢ç«¯æé®
+                    const desktopAuthBtn = document.querySelector('.auth-buttons a[href="./teacher_login.html"]');
+                    if (desktopAuthBtn) {
+                        desktopAuthBtn.textContent = 'ä¸ªäººä¸­å¿';
+                        desktopAuthBtn.href = './user_center.html';
+                        desktopAuthBtn.setAttribute('title', 'ç¹å»è¿å¥ä¸ªäººä¸­å¿');
+                    }
+                    
+                    // å·²ç»å½ç¶æï¼æ´æ°ç§»å¨ç«¯æé®
+                    const mobileAuthBtn = document.querySelector('.mobile-auth-section a[href="teacher_register.html"]');
+                    if (mobileAuthBtn) {
+                        mobileAuthBtn.textContent = 'ä¸ªäººä¸­å¿';
+                        mobileAuthBtn.href = './user_center.html';
+                        mobileAuthBtn.setAttribute('title', 'ç¹å»è¿å¥ä¸ªäººä¸­å¿');
+                    }
+                    
+                    console.log('ç¨æ·å·²ç»å½ï¼æ¾ç¤ºä¸ªäººä¸­å¿æé®');
+                } else {
+                    // æªç»å½ç¶æï¼ç¡®ä¿æé®æ¾ç¤ºä¸ºç»å½ç¶æ
+                    const desktopAuthBtn = document.querySelector('.auth-buttons a[href="./user_center.html"]');
+                    if (desktopAuthBtn) {
+                        desktopAuthBtn.textContent = 'æåæ³¨å/ç»å½';
+                        desktopAuthBtn.href = 'teacher_login.html';
+                        desktopAuthBtn.removeAttribute('title');
+                    }
+                    
+                    const mobileAuthBtn = document.querySelector('.mobile-auth-section a[href="./user_center.html"]');
+                    if (mobileAuthBtn) {
+                        mobileAuthBtn.textContent = 'æåæ³¨å/ç»å½';
+                        mobileAuthBtn.href = 'teacher_register.html';
+                        mobileAuthBtn.removeAttribute('title');
+                    }
+                    
+                    console.log('ç¨æ·æªç»å½ï¼æ¾ç¤ºæåæ³¨å/ç»å½æé®');
+                }
+            } catch (error) {
+                console.error('æ£æµç»å½ç¶æå¤±è´¥:', error);
+            }
+        }
+        
+        // é¡µé¢å è½½æ¶æ§è¡ç»å½ç¶ææ£æµ
+        updateAuthButtons();
+        
+        // çå¬localStorageååï¼å¶ä»æ ç­¾é¡µç»å½/ç»åºæ¶åæ­¥æ´æ°ï¼
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'store_info') {
+                updateAuthButtons();
+            }
+        });
+    });
+    // åå°é¡¶é¨åè½
+    document.addEventListener('DOMContentLoaded', function() {
+        const backToTopBtn = document.getElementById('backToTop');
+        if (backToTopBtn) {
+            // åå§éèåå°é¡¶é¨æé®
+            backToTopBtn.classList.add('hidden');
+
+            // ç¹å»åå°é¡¶é¨
+            backToTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // æ¾ç¤º/éèåå°é¡¶é¨æé®
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.remove('hidden');
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                    backToTopBtn.classList.add('hidden');
+                }
+            });
+        }
+    });
+</script>
+<script>window.onload=function(){if(window.curr_city){document.title=document.title.split("åäº¬").join(window.curr_city);var e=document.querySelector("meta[name='description']");e&&(e.content=e.content.split("åäº¬").join(window.curr_city));var t=document.querySelector("meta[name='keywords']");t&&(t.content=t.content.split("åäº¬").join(window.curr_city));replaceTextInElement(document.body)}};function replaceTextInElement(e){if(3===e.nodeType)e.textContent=e.textContent.split("åäº¬").join(window.curr_city);else for(var t=0;t<e.childNodes.length;t++)replaceTextInElement(e.childNodes[t])}</script>
+
+<script>
+    // ç¡®ä¿å¨DOMå è½½å®æåæ§è¡
+    document.addEventListener('DOMContentLoaded', function() {
+        // æ´æ°titleåmetaæ ç­¾ä¸­çåå¸åç§°
+        function updateMetaTags() {
+            const currCityName = window.curr_cityname || 'è¥¿å®å¸';
+            const currCityShort = currCityName.replace('å¸', '');
+            
+            // æ´æ°title
+            if (document.title && document.title.includes('åäº¬')) {
+                document.title = document.title.replace(/åäº¬/g, currCityShort);
+            }
+            
+            // æ´æ°metaæ ç­¾
+            const metaNames = ['author', 'site_name', 'copyright', 'keywords', 'description'];
+            metaNames.forEach(function(name) {
+                const metaTag = document.querySelector('meta[name="' + name + '"]');
+                if (metaTag && metaTag.content && metaTag.content.indexOf('åäº¬') !== -1) {
+                    metaTag.content = metaTag.content.replace(/åäº¬/g, currCityShort);
+                }
+            });
+        }
+        
+        // åå§æ§è¡ä¸æ¬¡
+        updateMetaTags();
+        
+        // çå¬åå¸åæ¢äºä»¶
+        window.addEventListener('cityChanged', function(event) {
+            const newCity = event.detail.city;
+            if (newCity) {
+                // éæ°æ´æ°metaæ ç­¾
+                updateMetaTags();
+            }
+        });
+    });
+</script>
+</body>
+
+</html>

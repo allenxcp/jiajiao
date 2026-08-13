@@ -101,12 +101,13 @@
       <div v-if="!finished && list.length > 0" class="load-more">
         <button @click="loadMore" :disabled="loading">{{ loading ? '加载中...' : '加载更多' }}</button>
       </div>
+      <div ref="sentinel" class="scroll-sentinel"></div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted, computed } from 'vue'
+import { ref, reactive, onMounted, onUnmounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { demandApi } from '@/api/demand'
 import { useUserStore } from '@/stores/user'
@@ -119,6 +120,8 @@ const list = ref<any[]>([])
 const loading = ref(false)
 const finished = ref(false)
 const page = ref(1)
+const sentinel = ref<HTMLElement | null>(null)
+let observer: IntersectionObserver | null = null
 
 const store = useUserStore()
 const { openLoginModal } = useLoginModal()
@@ -237,6 +240,22 @@ function handlePublishDemand() {
 onMounted(() => { 
   if (route.query.keyword) keyword.value = route.query.keyword as string
   search()
+  if (sentinel.value && 'IntersectionObserver' in window) {
+    observer = new IntersectionObserver((entries) => {
+      const entry = entries[0]
+      if (entry.isIntersecting && !loading.value && !finished.value) {
+        loadMore()
+      }
+    }, { rootMargin: '0px 0px 200px 0px' })
+    observer.observe(sentinel.value)
+  }
+})
+onUnmounted(() => {
+  if (observer && sentinel.value) {
+    observer.unobserve(sentinel.value)
+    observer.disconnect()
+    observer = null
+  }
 })
 </script>
 
@@ -315,6 +334,7 @@ onMounted(() => {
 .load-more button { padding: 8px 50px; background: #fff; border: 1px solid #DDD; border-radius: 2px; font-size: 14px; color: #666; cursor: pointer; }
 .load-more button:hover { border-color: #E2231A; color: #E2231A; }
 .load-more button:disabled { color: #ccc; cursor: default; }
+.scroll-sentinel { height: 1px; }
 
 @media (max-width: 1024px) { .goods-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 768px) { .goods-grid { grid-template-columns: repeat(2, 1fr); } .filter-item { padding: 4px 10px; font-size: 12px; } }

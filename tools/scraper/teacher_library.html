@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>æ•™å‘˜åº“ -ã€�ç¬”å°–å®¶æ•™å®˜ç½‘ã€‘åŒ—äº¬å®¶æ•™ç½‘ å…¨å›½è¿�é”�ä¸€å¯¹ä¸€ä¸Šé—¨å®¶æ•™è¾…å¯¼ï¼Œå®¶æ•™é¢„çº¦å¹³å�°</title>
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport"
+          content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta charset="utf-8">
+    <meta name="author" content="åŒ—äº¬å¤§å­¦ç”Ÿå®¶æ•™è�”ç›Ÿ">
+    <meta name="site_name" content="åŒ—äº¬å¤§å­¦ç”Ÿå®¶æ•™è�”ç›Ÿ">
+    <meta name="copyright" content="åŒ—äº¬å¤§å­¦ç”Ÿå®¶æ•™è�”ç›Ÿ">
+    <meta name="keywords" content="å®¶æ•™,å®¶æ•™ç½‘,åŒ—äº¬å®¶æ•™,åŒ—äº¬å®¶æ•™ç½‘,åŒ—äº¬ä¸€å¯¹ä¸€,ä¸€å¯¹ä¸€,ä¸€å¯¹ä¸€è¾…å¯¼,ä¸€å¯¹ä¸€ä¸Šé—¨,å®¶æ•™å¹³å�°,å®¶æ•™è�”ç›Ÿ,å¤§å­¦ç”Ÿå®¶æ•™,å®¶æ•™è€�å¸ˆ,å®¶æ•™å…¼è�Œ,å®¶æ•™è¾…å¯¼,ä¸Šé—¨å®¶æ•™,åœ¨çº¿å®¶æ•™,åŒ—äº¬å¤§å­¦ç”Ÿå®¶æ•™è�”ç›Ÿ,ç¬”å°–å®¶æ•™">
+    <meta name="description" content="å®¶æ•™é¢„çº¦å¹³å�°â€”â€”ç¬”å°–å®¶æ•™æ˜¯åŒ—äº¬å®¶æ•™ç¬¬ä¸‰æ–¹å¹³å�°ï¼Œä¸ºæ‚¨æ��ä¾›ä¸€å¯¹ä¸€å®¶æ•™æœ�åŠ¡ã€‚å��ä¸‡å¤§å­¦ç”Ÿï¼Œæ•°å�ƒä¸“è�Œè€�å¸ˆèµ„æº�ã€‚åŒ—äº¬å®¶æ•™ï¼Œç¬”å°–å®¶æ•™ï¼Œç¬”å°–åŒ—äº¬å®¶æ•™ï¼ŒåŒ—äº¬å¤§å­¦ç”Ÿå®¶æ•™è�”ç›Ÿã€‚">
+
+    <link rel="stylesheet" href="./css/header.css">
+    <link rel="stylesheet" href="./css/footer.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/cities-section.css">
+    <link rel="stylesheet" href="./css/teacher-card.css">
+    <link rel="stylesheet" href="./css/student-card.css">
+    <style>
+        /* å…¨å±€æ ·å¼� */
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            color: #333;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* å¤´éƒ¨æ ·å¼� */
+        .header {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* ä¸»å†…å®¹åŒºæ ·å¼� */
+        .main-content {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        /* é¡¶éƒ¨èƒŒæ™¯å›¾ */
+        .hero-section {
+            background-image: url('assets/images/hero_bg.png');
+            background-size: cover;
+            background-position: center;
+            height: 200px;
+            position: relative;
+        }
+
+        /* é�¢åŒ…å±‘å¯¼èˆª - æ— èƒŒæ™¯è‰² */
+        .breadcrumb-nav {
+            padding: 10px 0;
+            background-color: transparent;
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* å“�åº”å¼�è®¾è®¡ */
+        @media (max-width: 768px) {
+            .function-nav ul {
+                flex-wrap: wrap;
+            }
+
+            .function-nav li {
+                width: 33.33%;
+                margin-bottom: 15px;
+            }
+
+            .city-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        /* å�³ä¸Šè§’"XXå®¶æ•™"æ¨ªå¹…æ ·å¼� */
+        .diagonal-banner {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: #e74c3c;
+            color: white;
+            padding: 5px 15px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 0 0 0 6px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            transform: none;
+            z-index: 10;
+        }
+    </style>
+    <script src="./js/global.js"></script>
+<script src="js/global.js"></script></head>
+<body>
+<!-- å¤´éƒ¨å¯¼èˆª -->
+<header class="header">
+    <div class="container">
+        <div class="nav-container">
+            <div class="left-section">
+                <div class="logo">
+                    <img src="./assets/images/logo.jpg" alt="logo" />
+                    <div class="logo-info">
+                        <span class="logo-text">å®¶æ•™é¢„çº¦å¹³å�°</span>
+                        <span class="logo-url">www.jjunionedu.com</span>
+                    </div>
+                </div>
+
+                <div class="show-city">
+                    <span class="location" id="city-display"></span>
+                    <span class="change-location"><a href="#">ã€�åˆ‡æ�¢åŸ�å¸‚ã€‘</a></span>
+                </div>
+            </div>
+
+            <!-- ç§»åŠ¨ç«¯è�œå�•åˆ‡æ�¢æŒ‰é’® -->
+            <div class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <!-- å�³ä¾§ï¼šä¸Šä¸‹ä¸¤æ � -->
+            <div class="right-section">
+                <!-- ä¸Šæ �ï¼šåŠŸèƒ½æŒ‰é’®åŒºåŸŸ -->
+                <div class="auth-buttons">
+                    <a href="beixuan.html" class="btn-bx">
+                        å¤‡é€‰
+                        <span class="badge">1</span>
+                    </a>
+                    <a href="./teacher_login.html" class="head-btn">æ•™å‘˜æ³¨å†Œ/ç™»å½•</a>
+                    <a href="./education_news.html" class="head-btn">æ•™è‚²èµ„è®¯</a>
+                </div>
+
+                <!-- ä¸‹æ �ï¼šå¯¼èˆªè�œå�• -->
+                <nav class="nav-menu">
+                    <ul>
+                        <li><a href="./index.html">é¦–é¡µ</a></li>
+                        <li><a href="./fast_find_tutor.html">å¿«é€Ÿè¯·å®¶æ•™</a></li>
+                        <li><a href="./teacher_library.html" class="active">æ•™å‘˜åº“</a></li>
+                        <li><a href="./zuojiajiao.html">å�šå®¶æ•™</a></li>
+                        <li><a href="./jiaoxue_order.html">å®¶æ•™è®¢å�•</a></li>
+                        <li><a href="./user_center.html">ä¸ªäººä¸­å¿ƒ</a></li>
+                    <li><a href="./help_center.html">å¸®åŠ©ä¸­å¿ƒ</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="mobile-menu-container" id="mobile-menu-container">
+    <div class="mobile-nav-menu">
+        <ul>
+            <li><a href="./index.html">é¦–é¡µ</a></li>
+            <li><a href="./fast_find_tutor.html">å¿«é€Ÿè¯·å®¶æ•™</a></li>
+            <li><a href="./teacher_library.html">æ•™å‘˜åº“</a></li>
+            <li><a href="./zuojiajiao.html">å�šå®¶æ•™</a></li>
+            <li><a href="./jiaoxue_order.html">å®¶æ•™è®¢å�•</a></li>
+            <li><a href="./user_center.html">ä¸ªäººä¸­å¿ƒ</a></li>
+            <li><a href="./help_center.html">å¸®åŠ©ä¸­å¿ƒ</a></li>
+        </ul>
+    </div>
+
+    <div class="mobile-auth-section">
+        <a href="beixuan.html" class="nav-menu-btn btn-special">
+            å¤‡é€‰
+            <span class="badge">1</span>
+        </a>
+        <a href="teacher_register.html" class="nav-menu-btn">æ•™å‘˜æ³¨å†Œ/ç™»å½•</a>
+        <a href="./education_news.html" class="nav-menu-btn">æ•™è‚²èµ„è®¯</a>
+    </div>
+</div>
+<div class="menu-overlay" id="menu-overlay"></div>
+
+<!-- é¡¶éƒ¨èƒŒæ™¯å›¾ -->
+<!--<div class="hero-section">-->
+<!--</div>-->
+
+<!-- é�¢åŒ…å±‘å¯¼èˆª -->
+<div class="container">
+    <div class="breadcrumb-nav">
+        å®¶æ•™é¢„çº¦å¹³å�° > æ•™å‘˜åº“
+    </div>
+</div>
+
+<!-- ä¸»å†…å®¹åŒº -->
+<div class="container main-content">
+    <div class="row">
+        <!-- å·¦ä¾§å†…å®¹åŒº -->
+        <div class="col-md-12">
+            <!-- ç­›é€‰å†…å®¹åŒºåŸŸ -->
+            <div style="background-color: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);">
+                <script>
+                </script>
+                
+                <!-- çƒ­é—¨ç§‘ç›® -->
+                <div style="margin-bottom: 15px;">
+                    <span style="font-size: 16px; color: #333; margin-right: 15px;">çƒ­é—¨ç§‘ç›®ï¼š</span>
+                    <div id="subjectContainer" style="display: flex; flex-wrap: wrap; gap: 3px; align-items: center; justify-content: flex-start;">
+                        <span class="filter-tag active" style="font-size: 14px; color: #52c41a; background-color: #f6ffed; padding: 3px 6px; cursor: pointer; transition: all 0.2s; width: calc(10% - 2.5px); box-sizing: border-box; text-align: left; min-height: 24px; margin: 0;">ä¸�é™�</span>
+                        <!-- çƒ­é—¨ç§‘ç›®å°†é€šè¿‡JavaScriptåŠ¨æ€�åŠ è½½ -->
+                    </div>
+                </div>
+                
+                <!-- çƒ­é—¨é«˜æ ¡ -->
+                <div style="margin-bottom: 15px;">
+                    <span style="font-size: 16px; color: #333; margin-right: 15px;">çƒ­é—¨é«˜æ ¡ï¼š</span>
+                    <div id="universityContainer" style="display: flex; flex-wrap: wrap; gap: 3px; margin-top: 10px;">
+                        <span class="filter-tag active" style="font-size: 14px; color: #52c41a; background-color: #f6ffed; padding: 3px 8px; cursor: pointer; display: inline-block; transition: all 0.2s; width: calc(12.5% - 5px); box-sizing: border-box; text-align: left;">ä¸�é™�</span>
+                        <!-- çƒ­é—¨é«˜æ ¡å°†é€šè¿‡JavaScriptåŠ¨æ€�åŠ è½½ -->
+                    </div>
+                </div>
+                
+                <!-- æ�’åº�æ–¹å¼� -->
+<!--                <div style="margin-bottom: 15px;">-->
+<!--                    <span style="font-size: 16px; color: #333; margin-right: 15px;">æ�’åº�æ–¹å¼�ï¼š</span>-->
+<!--                    <span id="sortNewest" style="display: inline-block; font-size: 14px; color: #52c41a; margin-right: 20px; cursor: pointer;">æœ€æ–°å…¥é©»</span>-->
+<!--                </div>-->
+                
+                <!-- å…³é”®è¯�æ�œç´¢ -->
+                <div style="margin-bottom: 20px;">
+                    <span style="font-size: 16px; color: #333; margin-right: 15px;">å…³é”®è¯�æ�œç´¢ï¼š</span>
+                    <input id="searchInput" type="text" placeholder="è¯·è¾“å…¥æ•™å‘˜ä¿¡æ�¯æ�œç´¢" style="width: 300px; padding: 8px 12px; border: 1px solid #e8e8e8; border-radius: 4px; font-size: 14px; margin-right: 10px;">
+                    <button id="searchButton" style="padding: 8px 20px; background-color: #52c41a; color: white; border: none; border-radius: 4px; font-size: 14px; cursor: pointer;">æ�œç´¢</button>
+                </div>
+                
+                <script>
+                    // åˆ�å§‹åŒ–ç­›é€‰åŠŸèƒ½
+                    async function initFilters() {
+                        // è�·å�–å½“å‰�åŸ�å¸‚ä¿¡æ�¯ï¼Œä½¿ç”¨å…¨å±€å�˜é‡�
+                        const city = window.curr_cityname || 'åŒ—äº¬å¸‚'; // é»˜è®¤åŒ—äº¬å¸‚
+                        
+                        // åŠ è½½çƒ­é—¨ç§‘ç›®å’Œçƒ­é—¨é«˜æ ¡æ•°æ�®
+                        await Promise.all([
+                            loadHotSubjects(city),
+                            loadHotSchools(city)
+                        ]);
+                        
+                        // åˆ�å§‹åŒ–ç§‘ç›®ç­›é€‰æ ‡ç­¾ç‚¹å‡»äº‹ä»¶
+                        initSubjectFilters();
+                        
+                        // åˆ�å§‹åŒ–é«˜æ ¡ç­›é€‰æ ‡ç­¾ç‚¹å‡»äº‹ä»¶
+                        initUniversityFilters();
+                        
+                        // æ�’åº�æ–¹å¼�ç‚¹å‡»äº‹ä»¶
+                        document.getElementById('sortNewest').addEventListener('click', function() {
+                            // æ‰§è¡Œç­›é€‰
+                            executeFilter();
+                        });
+                    }
+                    
+                    // åŠ è½½çƒ­é—¨ç§‘ç›®
+                    async function loadHotSubjects(city) {
+                        const container = document.getElementById('subjectContainer');
+                        if (!container) return;
+                        
+                        try {
+                            // è°ƒç”¨storeTypeæ–¹æ³•è�·å�–ç§‘ç›®æ•°æ�®
+                            const result = await storeType(city);
+                            
+                            // æ£€æŸ¥è¿”å›�ç»“æ�œ
+                            // è®¾ç½®å®¹å™¨æ ·å¼�ï¼Œä½¿ç”¨flexå¸ƒå±€å®�ç�°æ¯�è¡Œ7ä¸ªçš„è§„æ•´æ�’åˆ—
+                            container.style.display = 'flex';
+                            container.style.flexWrap = 'wrap';
+                            container.style.gap = '10px'; // è®¾ç½®é—´è·�
+                            container.style.alignItems = 'center'; // å�‚ç›´å¯¹é½�
+                            container.style.justifyContent = 'flex-start'; // æ°´å¹³å¯¹é½�
+                            
+                            if (result && Array.isArray(result)) {
+                                // é��å�†æ•°æ�®å¹¶åˆ›å»ºç§‘ç›®é¡¹
+                                result.forEach(subject => {
+                                    const item = document.createElement('span');
+                                    item.className = 'filter-tag';
+                                    // è®¾ç½®æ¯�ä¸ªæ ‡ç­¾çš„å®½åº¦å›ºå®šä¸ºå��åˆ†ä¹‹ä¸€å‡�å�»é—´è·�ï¼Œç¡®ä¿�æ¯�è¡Œæ˜¾ç¤º10ä¸ªçš„è§„æ•´æ�’åˆ—
+                                    item.style.cssText = 'font-size: 14px; color: #666; background-color: white; padding: 3px 6px; cursor: pointer; transition: all 0.2s; width: calc(10% - 2.5px); box-sizing: border-box; text-align: left; min-height: 24px; margin: 0;';
+                                    item.textContent = subject.type_name || '';
+                                    item.dataset.id = subject.id || ''; // å­˜å‚¨idä¾›å��ç»­ä½¿ç”¨
+                                    
+                                    container.appendChild(item);
+                                });
+                            } else {
+                                console.error('çƒ­é—¨ç§‘ç›®æ•°æ�®æ ¼å¼�é”™è¯¯æˆ–ä¸ºç©º');
+                            }
+                        } catch (error) {
+                            console.error('åŠ è½½çƒ­é—¨ç§‘ç›®å¤±è´¥:', error);
+                        }
+                    }
+                    
+                    // åŠ è½½çƒ­é—¨é«˜æ ¡
+                    async function loadHotSchools(city) {
+                        const container = document.getElementById('universityContainer');
+                        if (!container) return;
+                        
+                        try {
+                            // è°ƒç”¨APIè�·å�–çƒ­é—¨é«˜æ ¡æ•°æ�®ï¼ˆä¸�index.htmlç›¸å�Œçš„APIï¼‰
+                            const result = await university(city);
+                            
+                            // æ£€æŸ¥è¿”å›�ç»“æ�œ
+                            if (result && Array.isArray(result)) {
+                                // é��å�†æ•°æ�®å¹¶åˆ›å»ºé«˜æ ¡é¡¹
+                                result.forEach(school => {
+                                    const item = document.createElement('span');
+                                    item.className = 'filter-tag';
+                                    item.style.cssText = 'font-size: 14px; color: #666; background-color: white; padding: 3px 8px; cursor: pointer; display: inline-block; transition: all 0.2s; width: calc(12.5% - 5px); box-sizing: border-box; text-align: left;';
+                                    item.textContent = school.name || '';
+                                    item.dataset.id = school.id || ''; // å­˜å‚¨idä¾›å��ç»­ä½¿ç”¨
+                                    
+                                    container.appendChild(item);
+                                });
+                                
+                                // è®¡ç®—æ˜¯å�¦éœ€è¦�æŠ˜å� ï¼ˆæ¯�è¡Œæ˜¾ç¤º5ä¸ªå­¦æ ¡ï¼Œè¶…è¿‡4è¡Œåˆ™æŠ˜å� ï¼‰
+                                const itemsPerRow = 5; // æ¯�è¡Œæ˜¾ç¤º5ä¸ª
+                                const totalRows = Math.ceil((result.length + 1) / itemsPerRow); // +1 åŒ…å�«"ä¸�é™�"é€‰é¡¹
+                                const maxVisibleRows = 4;
+                                
+                                // ç§»é™¤ä¹‹å‰�å�¯èƒ½å­˜åœ¨çš„å±•å¼€/æ”¶èµ·æŒ‰é’®å®¹å™¨
+                                const existingToggleContainer = container.parentElement.querySelector('.toggle-container');
+                                if (existingToggleContainer) {
+                                    existingToggleContainer.remove();
+                                }
+                                
+                                // å¦‚æ�œè¡Œæ•°è¶…è¿‡4è¡Œï¼Œå®�ç�°æŠ˜å� åŠŸèƒ½
+                                if (totalRows > maxVisibleRows) {
+                                    // ä¸ºcontaineræ·»åŠ æœ€å¤§é«˜åº¦é™�åˆ¶å’Œæº¢å‡ºéš�è—�
+                                    container.style.maxHeight = '8rem';
+                                    container.style.overflow = 'hidden';
+                                    container.style.transition = 'max-height 0.3s ease';
+                                    
+                                    // åˆ›å»ºå±•å¼€/æ”¶èµ·æŒ‰é’®å®¹å™¨
+                                    const toggleContainer = document.createElement('div');
+                                    toggleContainer.className = 'toggle-container';
+                                    toggleContainer.style.textAlign = 'center';
+                                    toggleContainer.style.marginTop = '10px';
+                                    
+                                    // åˆ›å»ºå±•å¼€/æ”¶èµ·æŒ‰é’®
+                                    const toggleButton = document.createElement('button');
+                                    toggleButton.className = 'toggle-button';
+                                    toggleButton.textContent = 'å±•å¼€';
+                                    toggleButton.setAttribute('aria-expanded', 'false');
+                                    toggleButton.style.cssText = 'background-color: #f0f0f0; border: 1px solid #e0e0e0; border-radius: 4px; padding: 5px 15px; cursor: pointer; font-size: 14px; transition: all 0.2s;';
+                                    
+                                    // æŒ‰é’®åˆ‡æ�¢åŠŸèƒ½
+                                    toggleButton.addEventListener('click', function() {
+                                        if (container.classList.contains('expanded')) {
+                                            // æ”¶èµ·
+                                            container.classList.remove('expanded');
+                                            container.style.maxHeight = '8rem';
+                                            this.setAttribute('aria-expanded', 'false');
+                                            this.textContent = 'å±•å¼€';
+                                        } else {
+                                            // å±•å¼€
+                                            container.classList.add('expanded');
+                                            container.style.maxHeight = 'none';
+                                            this.setAttribute('aria-expanded', 'true');
+                                            this.textContent = 'æ”¶èµ·';
+                                        }
+                                    });
+                                    
+                                    toggleContainer.appendChild(toggleButton);
+                                    
+                                    // å°†æŒ‰é’®å®¹å™¨æ·»åŠ åˆ°containerå¤–éƒ¨ï¼Œä½†ä»�åœ¨å�Œä¸€ä¸ªsectionå†…ï¼Œç¡®ä¿�æŒ‰é’®å§‹ç»ˆå�¯è§�
+                                    container.parentNode.insertBefore(toggleContainer, container.nextSibling);
+                                }
+                            } else {
+                                console.error('çƒ­é—¨é«˜æ ¡æ•°æ�®æ ¼å¼�é”™è¯¯æˆ–ä¸ºç©º');
+                            }
+                        } catch (error) {
+                            console.error('åŠ è½½çƒ­é—¨é«˜æ ¡å¤±è´¥:', error);
+                        }
+                    }
+                    
+                    // åˆ�å§‹åŒ–ç§‘ç›®ç­›é€‰æ ‡ç­¾äº‹ä»¶
+                    function initSubjectFilters() {
+                        const subjectTags = document.querySelectorAll('#subjectContainer .filter-tag');
+                        subjectTags.forEach(tag => {
+                            tag.addEventListener('click', function() {
+                                // ç§»é™¤å�Œç»„æ‰€æœ‰æ ‡ç­¾çš„é€‰ä¸­çŠ¶æ€�
+                                subjectTags.forEach(t => {
+                                    t.style.color = '#666';
+                                    t.style.backgroundColor = 'white';
+                                    t.classList.remove('active');
+                                });
+                                // è®¾ç½®å½“å‰�æ ‡ç­¾ä¸ºé€‰ä¸­çŠ¶æ€�ï¼Œä¿�æŒ�ä¸�æœªé€‰ä¸­çŠ¶æ€�ç›¸å�Œçš„å›ºå®šå®½åº¦
+                                this.style.color = '#52c41a';
+                                this.style.backgroundColor = '#f6ffed';
+                                this.classList.add('active');
+                                this.style.padding = '3px 6px';
+                                this.style.width = 'calc(10% - 2.5px)';
+                                this.style.boxSizing = 'border-box';
+                                this.style.textAlign = 'left';
+                                this.style.minHeight = '24px';
+                                this.style.margin = '0'; // ç§»é™¤æ‰€æœ‰marginï¼Œç¡®ä¿�ä¸¥æ ¼å¯¹é½�
+                                
+                                // æ‰§è¡Œç­›é€‰
+                                executeFilter();
+                            });
+                        });
+                    }
+                    
+                    // åˆ�å§‹åŒ–é«˜æ ¡ç­›é€‰æ ‡ç­¾äº‹ä»¶
+                    function initUniversityFilters() {
+                        const universityTags = document.querySelectorAll('#universityContainer .filter-tag');
+                        universityTags.forEach(tag => {
+                            tag.addEventListener('click', function() {
+                                // ç§»é™¤å�Œç»„æ‰€æœ‰æ ‡ç­¾çš„é€‰ä¸­çŠ¶æ€�
+                                universityTags.forEach(t => {
+                                    t.style.color = '#666';
+                                    t.style.backgroundColor = 'white';
+                                    t.classList.remove('active');
+                                });
+                                // è®¾ç½®å½“å‰�æ ‡ç­¾ä¸ºé€‰ä¸­çŠ¶æ€�
+                                this.style.color = '#52c41a';
+                                this.style.backgroundColor = '#f6ffed';
+                                this.classList.add('active');
+                                this.style.padding = '3px 8px';
+                                this.style.width = 'calc(12.5% - 5px)';
+                                this.style.boxSizing = 'border-box';
+                                this.style.textAlign = 'left';
+                                
+                                // æ‰§è¡Œç­›é€‰
+                                executeFilter();
+                            });
+                        });
+                    }
+                    
+                    // æ‰§è¡Œç­›é€‰
+                    function executeFilter() {
+                        // è�·å�–æ�œç´¢å…³é”®è¯�
+                        const searchInput = document.getElementById('searchInput');
+                        const keywords = searchInput ? searchInput.value.trim() : '';
+                        
+                        // è�·å�–é€‰ä¸­çš„ç§‘ç›®IDï¼ˆä»�dataset.idä¸­è�·å�–ï¼‰
+                        const selectedSubject = document.querySelector('#subjectContainer .filter-tag.active');
+                        const subjectId = selectedSubject && selectedSubject.dataset.id ? selectedSubject.dataset.id : '';
+                        
+                        // è�·å�–é€‰ä¸­çš„é«˜æ ¡IDï¼ˆä»�dataset.idä¸­è�·å�–ï¼‰
+                        const selectedUniversity = document.querySelector('#universityContainer .filter-tag.active');
+                        const universityId = selectedUniversity && selectedUniversity.dataset.id ? selectedUniversity.dataset.id : '';
+                        
+                        // æ‰§è¡Œç­›é€‰ï¼Œä¼ å…¥ç§‘ç›®IDä½œä¸ºtypeIdï¼Œæ�œç´¢å…³é”®è¯�ä½œä¸ºkeywords
+                        // é«˜æ ¡IDå°†åœ¨renderTeacherså‡½æ•°ä¸­å¤„ç�†
+                        renderTeachers(1, subjectId, keywords, universityId); // é‡�ç½®ä¸ºç¬¬ä¸€é¡µ
+                    }
+                    
+                    // æ�œç´¢æŒ‰é’®ç‚¹å‡»äº‹ä»¶
+                    document.getElementById('searchButton').addEventListener('click', function() {
+                        executeFilter();
+                    });
+                    
+                    // æ�œç´¢æ¡†å›�è½¦äº‹ä»¶
+                    document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                        if (e.key === 'Enter') {
+                            executeFilter();
+                        }
+                    });
+                    
+                    // è§£æ��URLå�‚æ•°
+                    function getUrlParams() {
+                        const params = new URLSearchParams(window.location.search);
+                        return {
+                            subject: params.get('subject') || '',
+                            university: params.get('university') || '',
+                            title: params.get('title') || ''
+                        };
+                    }
+                    
+                    // æ ¹æ�®URLå�‚æ•°è‡ªåŠ¨é€‰ä¸­ç­›é€‰æ ‡ç­¾
+                    function applyUrlFilters() {
+                        const params = getUrlParams();
+                        
+                        // å¦‚æ�œæœ‰ç§‘ç›®å�‚æ•°ï¼Œé€‰ä¸­å¯¹åº”çš„ç§‘ç›®æ ‡ç­¾
+                        if (params.subject) {
+                            const subjectTags = document.querySelectorAll('#subjectContainer .filter-tag');
+                            subjectTags.forEach(tag => {
+                                if (tag.dataset.id === params.subject) {
+                                    // è§¦å�‘ç‚¹å‡»äº‹ä»¶æ�¥é€‰ä¸­æ ‡ç­¾
+                                    tag.click();
+                                }
+                            });
+                        }
+                        
+                        // å¦‚æ�œæœ‰é«˜æ ¡å�‚æ•°ï¼Œé€‰ä¸­å¯¹åº”çš„é«˜æ ¡æ ‡ç­¾
+                        if (params.university) {
+                            const universityTags = document.querySelectorAll('#universityContainer .filter-tag');
+                            universityTags.forEach(tag => {
+                                if (tag.dataset.id === params.university) {
+                                    // è§¦å�‘ç‚¹å‡»äº‹ä»¶æ�¥é€‰ä¸­æ ‡ç­¾
+                                    tag.click();
+                                }
+                            });
+                        }
+                        
+                        // å¦‚æ�œæœ‰æ ‡é¢˜å�‚æ•°ï¼Œè®¾ç½®ä¸ºæ�œç´¢å…³é”®è¯�
+                        if (params.title) {
+                            const searchInput = document.getElementById('searchInput');
+                            if (searchInput) {
+                                searchInput.value = params.title;
+                            }
+                        }
+                    }
+                    
+                    // é¡µé�¢åŠ è½½æ—¶åˆ�å§‹åŒ–ç­›é€‰åŠŸèƒ½
+                    document.addEventListener('DOMContentLoaded', async function() {
+                        await initFilters();
+                        
+                        // æ�œç´¢æŒ‰é’®ç‚¹å‡»äº‹ä»¶
+                        document.getElementById('searchButton').addEventListener('click', function() {
+                            executeFilter();
+                        });
+                        
+                        // å›�è½¦é”®æ�œç´¢
+                        document.getElementById('searchInput').addEventListener('keyup', function(event) {
+                            if (event.key === 'Enter') {
+                                executeFilter();
+                            }
+                        });
+                        
+                        // å»¶è¿Ÿåº”ç”¨URLå�‚æ•°ç­›é€‰ï¼Œç¡®ä¿�æ•°æ�®åŠ è½½å®Œæˆ�
+                        setTimeout(() => {
+                            applyUrlFilters();
+                        }, 500);
+                        
+                        // åˆ�å§‹åŠ è½½æ•°æ�®ï¼ˆä¸�ç«‹å�³æ‰§è¡Œç­›é€‰ï¼Œç­‰å¾…URLå�‚æ•°åº”ç”¨ï¼‰
+                        renderTeachers(1, '', '', '');
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+
+    <section class="jy-container">
+        <div class="jy-header">
+            <div class="jy-header-left">
+                <div class="jy-header-dot"></div>
+                <span class="jy-header-title">æ•™å‘˜åº“</span>
+                <span class="jy-header-subtitle">æœ€æ–°æ³¨å†Œ</span>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="cards-grid" id="teacherCards" style="margin-top: 30px;">
+        </div>
+    </section>
+
+</div>
+
+<!-- å�³ä¾§æµ®çª— -->
+<div class="sidebar">
+    <!-- æ™ºèƒ½å®¢æœ�æµ®çª— -->
+<!--    <div class="scan-module">-->
+<!--        <div class="side-qr-code">-->
+<!--            <img class="qr-pattern" src="assets/images/kefu.svg" style="width: 50px; height: 50px;"></img>-->
+<!--        </div>-->
+<!--        <p class="scan-text">æ™ºèƒ½å®¢æœ�</p>-->
+<!--        <p class="scan-text">287ä¸ºæ‚¨æœ�åŠ¡</p>-->
+<!--    </div>-->
+
+    <!-- æ‰«ä¸€æ‰«æ¨¡å�— -->
+    <div class="scan-module">
+        <div class="side-qr-code">
+            <img class="qr-pattern" id="contact-qr-code" src=""></img>
+        </div>
+        <p class="scan-text">å¾®ä¿¡å’¨è¯¢</p>
+    </div>
+
+    <!-- å›�åˆ°é¡¶éƒ¨æŒ‰é’®å®¹å™¨ -->
+    <div class="back-to-top-container">
+        <button class="back-to-top" id="backToTop">
+            <div class="arrow-up"></div>
+        </button>
+    </div>
+</div>
+
+
+<!-- Footer -->
+<!-- å�Ÿæœ‰çš„footerå·²ç§»é™¤ï¼Œæ”¹ä¸ºå¼•å…¥å…¬å…±åº•éƒ¨ç»„ä»¶ -->
+<script src="./js/common-footer.js"></script>
+<script>
+    // é¡µé�¢åŠ è½½å®Œæˆ�å��æ¸²æŸ“å…¬å…±åº•éƒ¨
+    document.addEventListener('DOMContentLoaded', function() {
+        renderCommonFooter();
+    });
+</script>
+
+<script src="./js/common.js"></script>
+<script src="./js/api_call.js"></script>
+<script>
+    // ä»�index.jså¤�åˆ¶çš„ç›¸å…³å‡½æ•°ï¼Œç¡®ä¿�ä¸�é¦–é¡µæ ·å¼�ä¸€è‡´
+    function generateTags(teacher) {
+        const tags = [];
+
+        tags.push({ text: "ç½®é¡¶", class: "orange" });
+        
+        if (teacher.type2_name) {
+            tags.push({ text: teacher.type2_name, class: "teal" });
+        }
+        
+        if (teacher.type_name) {
+            tags.push({ text: teacher.type_name, class: "orange" });
+        }
+        
+        return tags;
+    }
+
+    function formatAddress(address) {
+        if (address.length > 20) {
+            return address.substring(0, 20) + "...";
+        }
+        return address;
+    }
+
+    function generateSubjectText(teacher) {
+    let subjects = [];
+    
+    if (teacher.type_combined && teacher.type_combined.length > 0) {
+        subjects = teacher.type_combined;
+    } else if (teacher.type_name && teacher.type2_name) {
+        subjects.push(`${teacher.type2_name}${teacher.type_name}`);
+    }
+    
+    return subjects.length > 0 ? `æ“…é•¿å­¦ç§‘ï¼š${subjects.join(' ')}` : "æ“…é•¿å­¦ç§‘ï¼šå¤šå­¦ç§‘æ•™å­¦...";
+}
+
+// ç”Ÿæˆ�è¡¥å……å­¦ç§‘æ–‡æœ¬
+ function generateSupplementarySubjects(teacher) {
+     if (teacher.keyword && teacher.keyword.trim()) {
+         return `è¡¥å……å­¦ç§‘ï¼š${teacher.keyword.trim()}`;
+     }
+     return '';
+ }
+
+    function generateAnnouncement(announcement, maxLength = 20) {
+        if (!announcement) return ''; // é˜²æ­¢ä¸ºç©º
+        return announcement.length > maxLength 
+            ? announcement.slice(0, maxLength) + 'â€¦'
+            : announcement;
+    }
+
+    function generateCard(teacher) {
+        const tags = generateTags(teacher);
+        const tagsHtml = tags.map(tag => `<span class="tag ${tag.class}">${tag.text}</span>`).join('');
+        const subjectText = generateSubjectText(teacher);
+        const supplementarySubjects = generateSupplementarySubjects(teacher);
+        const formattedDescription = formatDescription(teacher.details);
+        const teacherAnnouncement = generateAnnouncement(teacher.announcement);
+        // è�·å�–å½“å‰�åŸ�å¸‚å��ç§°ï¼Œç”¨äº�æ˜¾ç¤ºXXå®¶æ•™æ¨ªå¹…
+        const currentCity = window.curr_cityname || 'åŒ—äº¬';
+        // æ��å�–åŸ�å¸‚å��ç§°ä¸­çš„å‰�ä¸¤ä¸ªå­—ç¬¦ï¼ˆå�»é™¤"å¸‚"å­—ï¼‰
+        const cityPrefix = currentCity.replace('å¸‚', '');
+        return `
+            <div class="teacher-card">
+                <!-- å�³ä¸Šè§’"XXå®¶æ•™"æ¨ªå¹… -->
+                <div class="diagonal-banner">${cityPrefix}å®¶æ•™</div>
+                <div class="card-header">
+                    <div class="teacher-avatar">
+                        <img src="${teacher.logo}" alt="${teacher.store_name}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'90\' height=\'120\' viewBox=\'0 0 90 120\'%3E%3Crect width=\'90\' height=\'120\' fill=\'%23b8d4d4\'/%3E%3C/svg%3E'">
+                    </div>
+                    <div class="teacher-info">
+                        <div class="name-section">
+                            <div class="teacher-name">${teacher.store_name}</div>
+                            <div class="teacher-id">ç¼–å�·${teacher.id}</div>
+                        </div>
+                        <div class="tags">
+                            ${tagsHtml}
+                        </div>
+                        <div class="school-info">${teacherAnnouncement}</div>
+                    </div>
+                </div>
+
+                <div class="location-section">
+                    <img class="location-icon" src="./assets/images/location-red.svg" alt="location">
+
+                    <span class="location-text">${formatAddress(teacher.address)}</span>
+                </div>
+
+                <div class="subject-section">
+                    <div class="subject-text">${subjectText}</div>
+                    ${supplementarySubjects ? `<div class="supplementary-subjects" style="font-size: 12px; color: #666; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${supplementarySubjects}</div>` : ''}
+                </div>
+
+                <div class="description">
+                    ${formattedDescription}
+                </div>
+
+                <button class="detail-button" onclick="viewDetails('${teacher.id}')">æŸ¥çœ‹è¯¦æƒ…</button>
+            </div>
+        `;
+    }
+
+    function formatDescription(details) {
+        if (!details) return "æš‚æ— è¯¦ç»†ä»‹ç»�...";
+        
+        let cleanDetails = details.replace(/\r?\n/g, ' ').replace(/\s+/g, ' ').trim();
+        
+        if (cleanDetails.length > 40) {
+            cleanDetails = cleanDetails.substring(0, 40) + "...";
+        }
+        
+        return cleanDetails;
+    }
+    
+    function viewDetails(teacherId) {
+        const params = new URLSearchParams({ id: teacherId });
+        window.location.href = `teacher-details.html?${params.toString()}`;
+    }
+
+    // æ¸²æŸ“æ•™å‘˜åˆ—è¡¨çš„ä¸»å‡½æ•°
+    async function renderTeachers(page = 1, type_id = '', keywords = '', university_id = '') {
+        try {
+            // ä»�localStorageè�·å�–å½“å‰�åŸ�å¸‚ï¼Œå¦‚æ�œæ²¡æœ‰åˆ™ä½¿ç”¨é»˜è®¤å€¼
+            let currentCity = window.curr_cityname || localStorage.getItem('current_city') || 'åŒ—äº¬å¸‚';
+            
+            // æ�„å»ºç­›é€‰å�‚æ•°
+            const filterParams = {};
+            if (type_id) filterParams.storetype_id = type_id;
+            if (university_id) filterParams.university_id = university_id;
+            if (keywords) filterParams.keywords = keywords;
+            
+            // è°ƒç”¨APIè�·å�–æ•™å‘˜åˆ—è¡¨
+            const result = await getTeachersList(window.curr_cityname, page, 9, filterParams);
+            // ç�°åœ¨è¿”å›�çš„æ˜¯ç›´æ�¥åˆ—è¡¨ï¼Œä¸�éœ€è¦�ä»�.listè�·å�–
+            const teachers = result.list || [];
+            
+            // ç¼“å­˜æ•™å‘˜æ•°æ�®åˆ°localStorage
+            try {
+                localStorage.setItem('cached_teachers_list', JSON.stringify(teachers));
+            } catch (error) {
+                console.error('ç¼“å­˜æ•°æ�®å¤±è´¥:', error);
+            }
+            
+            const container = document.getElementById('teacherCards');
+            container.innerHTML = ''; // æ¸…ç©ºå®¹å™¨
+
+            // ä½¿ç”¨generateCardå‡½æ•°åˆ›å»ºå�¡ç‰‡ï¼Œç¡®ä¿�ä¸�é¦–é¡µæ ·å¼�ä¸€è‡´
+            container.innerHTML = teachers.map(teacher => generateCard(teacher)).join('');
+            
+            // å¦‚æ�œæ²¡æœ‰æ•°æ�®ï¼Œæ˜¾ç¤ºç©ºçŠ¶æ€�
+            if (teachers.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 50px 0; color: #666;">
+                        <p>æš‚æ— ç¬¦å�ˆæ�¡ä»¶çš„æ•™å‘˜ä¿¡æ�¯</p>
+                    </div>
+                `;
+            }
+
+            // æ¸²æŸ“åˆ†é¡µæ�§ä»¶ï¼Œä½¿ç”¨APIè¿”å›�çš„æ€»é¡µæ•°
+            const totalPages = result.total_pages || Math.ceil((result.total || teachers.length) / 9) || 1;
+            renderPagination(page, totalPages);
+        } catch (error) {
+            console.error('æ¸²æŸ“æ•™å‘˜åˆ—è¡¨å¤±è´¥:', error);
+            const container = document.getElementById('teacherCards');
+            container.innerHTML = `
+                <div style="text-align: center; padding: 50px 0; color: #666;">
+                    <p>åŠ è½½å¤±è´¥ï¼Œè¯·ç¨�å��é‡�è¯•</p>
+                    <button style="margin-top: 10px; padding: 8px 16px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer;" onclick="renderTeachers(1, '${type_id}', '${keywords}')">é‡�è¯•</button>
+                </div>
+            `;
+        }
+    }
+
+    // æ¸²æŸ“åˆ†é¡µæ�§ä»¶
+    function renderPagination(currentPage, totalPages) {
+        // ç¡®ä¿�totalPagesè‡³å°‘ä¸º1
+        totalPages = Math.max(1, totalPages);
+        
+        const container = document.getElementById('teacherCards');
+        
+        // åˆ›å»ºåˆ†é¡µå®¹å™¨
+        const pagination = document.createElement('div');
+        pagination.className = 'pagination';
+        
+        // æ·»åŠ åˆ†é¡µæ ·å¼�
+        const style = document.createElement('style');
+        style.textContent = `
+            .pagination {
+                margin-top: 40px;
+                display: flex;
+                justify-content: center;
+                padding-bottom: 30px;
+            }
+            .pagination-simple {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                flex-wrap: wrap;
+                max-width: 100%;
+            }
+            .pagination-btn {
+                padding: 6px 10px;
+                border: 1px solid #e8e8e8;
+                background-color: white;
+                color: #333;
+                cursor: pointer;
+                border-radius: 4px;
+                font-size: 14px;
+                transition: all 0.3s;
+                min-width: 36px;
+                text-align: center;
+            }
+            .pagination-btn:hover:not(:disabled) {
+                border-color: #52c41a;
+                color: #52c41a;
+            }
+            .pagination-btn.active {
+                background-color: #52c41a;
+                color: white;
+                border-color: #52c41a;
+            }
+            .pagination-btn:disabled {
+                cursor: not-allowed;
+                opacity: 0.5;
+            }
+            .ellipsis {
+                padding: 6px 8px;
+                color: #999;
+                font-size: 14px;
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // è�·å�–å½“å‰�é€‰ä¸­çš„åˆ†ç±»å’Œæ�œç´¢å…³é”®è¯�
+        function getCurrentFilters() {
+            // è�·å�–é€‰ä¸­çš„ç§‘ç›®IDï¼ˆä»�subjectContainerä¸­è�·å�–ï¼‰
+            const selectedSubject = document.querySelector('#subjectContainer .filter-tag.active');
+            const typeId = selectedSubject && selectedSubject.dataset.id ? selectedSubject.dataset.id : '';
+            const searchInput = document.getElementById('searchInput');
+            const keywords = searchInput ? searchInput.value.trim() : '';
+            return { typeId, keywords };
+        }
+        
+        // åˆ›å»ºåˆ†é¡µç»“æ�„
+        const paginationSimple = document.createElement('div');
+        paginationSimple.className = 'pagination-simple';
+        
+        // ä¸Šä¸€é¡µæŒ‰é’®
+        const prevButton = document.createElement('button');
+        prevButton.className = 'pagination-btn prev-btn';
+        prevButton.innerText = 'ä¸Šä¸€é¡µ';
+        prevButton.disabled = currentPage <= 1;
+        prevButton.onclick = () => {
+            if (currentPage > 1) {
+                const { typeId, keywords } = getCurrentFilters();
+                // è�·å�–é€‰ä¸­çš„é«˜æ ¡ID
+                const selectedUniversity = document.querySelector('#universityContainer .filter-tag.active');
+                const universityId = selectedUniversity && selectedUniversity.dataset.id ? selectedUniversity.dataset.id : '';
+                renderTeachers(currentPage - 1, typeId, keywords, universityId);
+            }
+        };
+        paginationSimple.appendChild(prevButton);
+        
+        // æ™ºèƒ½åˆ†é¡µç®—æ³• - å�ªæ˜¾ç¤ºå…³é”®é¡µç �
+        const createPageButton = (pageNum) => {
+            const pageButton = document.createElement('button');
+            pageButton.className = `pagination-btn ${pageNum === currentPage ? 'active' : ''}`;
+            pageButton.innerText = pageNum;
+            pageButton.onclick = () => {
+                const { typeId, keywords } = getCurrentFilters();
+                // è�·å�–é€‰ä¸­çš„é«˜æ ¡ID
+                const selectedUniversity = document.querySelector('#universityContainer .filter-tag.active');
+                const universityId = selectedUniversity && selectedUniversity.dataset.id ? selectedUniversity.dataset.id : '';
+                renderTeachers(pageNum, typeId, keywords, universityId);
+            };
+            return pageButton;
+        };
+        
+        // åˆ›å»ºçœ�ç•¥å�·å…ƒç´ 
+        const createEllipsis = () => {
+            const ellipsis = document.createElement('span');
+            ellipsis.className = 'ellipsis';
+            ellipsis.innerText = '...';
+            return ellipsis;
+        };
+        
+        // è®¡ç®—è¦�æ˜¾ç¤ºçš„é¡µç �
+        const pageNumbers = [];
+        if (totalPages <= 10) {
+            // æ€»é¡µæ•°è¾ƒå°‘æ—¶æ˜¾ç¤ºæ‰€æœ‰é¡µç �
+            for (let i = 1; i <= totalPages; i++) {
+                pageNumbers.push(i);
+            }
+        } else {
+            // æ€»é¡µæ•°è¾ƒå¤šæ—¶æ™ºèƒ½æ˜¾ç¤º
+            pageNumbers.push(1); // ç¬¬ä¸€é¡µ
+            
+            if (currentPage > 4) {
+                pageNumbers.push('...');
+            }
+            
+            // æ˜¾ç¤ºå½“å‰�é¡µé™„è¿‘çš„é¡µç �
+            const start = Math.max(2, currentPage - 2);
+            const end = Math.min(totalPages - 1, currentPage + 2);
+            
+            for (let i = start; i <= end; i++) {
+                pageNumbers.push(i);
+            }
+            
+            if (currentPage < totalPages - 3) {
+                pageNumbers.push('...');
+            }
+            
+            pageNumbers.push(totalPages); // æœ€å��ä¸€é¡µ
+        }
+        
+        // æ·»åŠ é¡µç �æŒ‰é’®
+        pageNumbers.forEach(num => {
+            if (num === '...') {
+                paginationSimple.appendChild(createEllipsis());
+            } else {
+                paginationSimple.appendChild(createPageButton(num));
+            }
+        });
+        
+        // ä¸‹ä¸€é¡µæŒ‰é’®
+        const nextButton = document.createElement('button');
+        nextButton.className = 'pagination-btn next-btn';
+        nextButton.innerText = 'ä¸‹ä¸€é¡µ';
+        nextButton.disabled = currentPage >= totalPages;
+        nextButton.onclick = () => {
+            if (currentPage < totalPages) {
+                const { typeId, keywords } = getCurrentFilters();
+                // è�·å�–é€‰ä¸­çš„é«˜æ ¡ID
+                const selectedUniversity = document.querySelector('#universityContainer .filter-tag.active');
+                const universityId = selectedUniversity && selectedUniversity.dataset.id ? selectedUniversity.dataset.id : '';
+                renderTeachers(currentPage + 1, typeId, keywords, universityId);
+            }
+        };
+        paginationSimple.appendChild(nextButton);
+        
+        pagination.appendChild(paginationSimple);
+        
+        // åœ¨æ·»åŠ æ–°çš„åˆ†é¡µæ�§ä»¶å‰�ï¼Œå…ˆç§»é™¤å·²å­˜åœ¨çš„åˆ†é¡µæ�§ä»¶
+        const existingPagination = container.parentNode.querySelector('.pagination');
+        if (existingPagination) {
+            container.parentNode.removeChild(existingPagination);
+        }
+        
+        // å°†åˆ†é¡µæ�§ä»¶æ·»åŠ åˆ°é¡µé�¢
+        container.parentNode.appendChild(pagination);
+    }
+    
+    // é¡µé�¢åŠ è½½å®Œæˆ�å��æ¸²æŸ“æ•™å‘˜ä¿¡æ�¯
+    document.addEventListener('DOMContentLoaded', function() {
+        updateCityDisplay(); // å�Œæ­¥åŸ�å¸‚æ˜¾ç¤º
+        renderTeachers(1, '', '', ''); // åˆ�å§‹æ¸²æŸ“ï¼Œä¸�ä½¿ç”¨ç­›é€‰å�‚æ•°
+    });
+    
+    // å›�åˆ°é¡¶éƒ¨åŠŸèƒ½
+    document.addEventListener('DOMContentLoaded', function() {
+        const backToTopBtn = document.getElementById('backToTop');
+        if (backToTopBtn) {
+            // åˆ�å§‹éš�è—�å›�åˆ°é¡¶éƒ¨æŒ‰é’®
+            backToTopBtn.classList.add('hidden');
+
+            // ç‚¹å‡»å›�åˆ°é¡¶éƒ¨
+            backToTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // æ˜¾ç¤º/éš�è—�å›�åˆ°é¡¶éƒ¨æŒ‰é’®
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.remove('hidden');
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                    backToTopBtn.classList.add('hidden');
+                }
+            });
+        }
+    });
+</script>
+
+<script>
+// ç›‘å�¬localStorageå�˜åŒ–äº‹ä»¶
+window.addEventListener('storage', function(e) {
+    if (e.key === 'store_info') {
+        updateAuthButtons();
+    }
+});
+
+// ç›‘å�¬é¡µé�¢åŠ è½½å®Œæˆ�äº‹ä»¶
+document.addEventListener('DOMContentLoaded', function() {
+    updateAuthButtons();
+});
+
+// ç›‘å�¬è‡ªå®šä¹‰äº‹ä»¶ï¼ˆç”¨äº�å�Œæ ‡ç­¾é¡µå†…çš„æ•°æ�®å�˜åŒ–ï¼‰
+window.addEventListener('loginStateChanged', function() {
+    updateAuthButtons();
+});
+
+
+
+// æ›´æ–°è®¤è¯�æŒ‰é’®çš„å‡½æ•°
+function updateAuthButtons() {
+    try {
+        console.log('ğŸ”„ å¼€å§‹æ›´æ–°è®¤è¯�æŒ‰é’®...');
+        
+        // ä¿®æ”¹ç™»å½•çŠ¶æ€�åˆ¤æ–­é€»è¾‘ï¼šæ£€æŸ¥store_info.data.store_infoä¸�ä¸ºç©ºä¸”stateç­‰äº�2
+        const store_infoStr = localStorage.getItem('store_info');
+        let isLoggedIn = false;
+        
+        console.log('ğŸ“¦ store_infoå�Ÿå§‹å€¼:', store_infoStr);
+        
+        // æ£€æŸ¥store_infoå­˜åœ¨ä¸”ä¸�ä¸º'null'æˆ–'{}'
+        if (store_infoStr && store_infoStr !== 'null' && store_infoStr !== '{}') {
+            try {
+                // è§£æ��JSON
+                const storeInfo = JSON.parse(store_infoStr);
+                console.log('ğŸ”� è§£æ��å��çš„storeInfoå¯¹è±¡:', storeInfo);
+                // æ£€æŸ¥data.store_infoä¸�ä¸ºç©ºä¸”stateç­‰äº�2ï¼ˆæ”¯æŒ�æ•°å­—å�‹æˆ–å­—ç¬¦å�‹ï¼‰
+                if (storeInfo.data && storeInfo.data.store_info && 
+                    (storeInfo.data.store_info.state === 2 || storeInfo.data.store_info.state === '2')) {
+                    isLoggedIn = true;
+                    console.log('âœ… ç™»å½•çŠ¶æ€�éªŒè¯�é€šè¿‡ï¼Œstateå€¼:', storeInfo.data.store_info.state);
+                } else {
+                    console.log('â�Œ stateå€¼éªŒè¯�å¤±è´¥æˆ–æ•°æ�®ç»“æ�„ä¸�ç¬¦å�ˆè¦�æ±‚');
+                }
+            } catch (parseError) {
+                console.error('â�Œ è§£æ��store_info JSONå¤±è´¥:', parseError);
+                isLoggedIn = false;
+            }
+        } else {
+            console.log('â�Œ store_infoæ— æ•ˆæˆ–ä¸ºç©º:', store_infoStr);
+        }
+        
+        // æ›´æ–°æ¡Œé�¢ç«¯è®¤è¯�æŒ‰é’®
+        updateDesktopAuthButtons(isLoggedIn);
+        
+        // æ›´æ–°ç§»åŠ¨ç«¯è®¤è¯�æŒ‰é’®
+        updateMobileAuthButtons(isLoggedIn);
+        
+        console.log('âœ… è®¤è¯�æŒ‰é’®æ›´æ–°å®Œæˆ�ï¼Œå½“å‰�ç™»å½•çŠ¶æ€�:', isLoggedIn);
+        
+    } catch (error) {
+        console.error('â�Œ æ›´æ–°è®¤è¯�æŒ‰é’®æ—¶å‡ºé”™:', error);
+    }
+}
+
+// æ›´æ–°æ¡Œé�¢ç«¯è®¤è¯�æŒ‰é’®
+function updateDesktopAuthButtons(isLoggedIn) {
+    const authButtons = document.querySelector('.auth-buttons');
+    if (authButtons) {
+        const buttons = authButtons.querySelectorAll('a');
+        console.log('ğŸ”� æ¡Œé�¢ç«¯æ‰¾åˆ°', buttons.length, 'ä¸ªæŒ‰é’®');
+        
+        buttons.forEach((button, index) => {
+            const text = button.textContent.trim();
+            const href = button.href;
+            console.log(`ğŸ”� æ¡Œé�¢ç«¯æŒ‰é’®${index + 1}: "${text}" -> "${href}"`);
+            
+            // åŒ¹é…�æ•™å‘˜æ³¨å†Œ/ç™»å½•æŒ‰é’®
+            if (text === 'æ•™å‘˜æ³¨å†Œ/ç™»å½•' || href.includes('teacher_login')) {
+                if (isLoggedIn) {
+                    button.textContent = 'ä¸ªäººä¸­å¿ƒ';
+                    button.href = './user_center.html';
+                    console.log('âœ… æ¡Œé�¢ç«¯æŒ‰é’®å·²æ›´æ–°ä¸º: ä¸ªäººä¸­å¿ƒ');
+                } else {
+                    button.textContent = 'æ•™å‘˜æ³¨å†Œ/ç™»å½•';
+                    button.href = './teacher_login.html';
+                    console.log('âœ… æ¡Œé�¢ç«¯æŒ‰é’®å·²æ›´æ–°ä¸º: æ•™å‘˜æ³¨å†Œ/ç™»å½•');
+                }
+            }
+        });
+    } else {
+        console.log('â�Œ æœªæ‰¾åˆ°æ¡Œé�¢ç«¯auth-buttonså…ƒç´ ');
+    }
+}
+
+// æ›´æ–°ç§»åŠ¨ç«¯è®¤è¯�æŒ‰é’®
+function updateMobileAuthButtons(isLoggedIn) {
+    const mobileAuthSection = document.querySelector('.mobile-auth-section');
+    if (mobileAuthSection) {
+        const buttons = mobileAuthSection.querySelectorAll('a');
+        console.log('ğŸ”� ç§»åŠ¨ç«¯æ‰¾åˆ°', buttons.length, 'ä¸ªæŒ‰é’®');
+        
+        buttons.forEach((button, index) => {
+            const text = button.textContent.trim();
+            const href = button.href;
+            console.log(`ğŸ”� ç§»åŠ¨ç«¯æŒ‰é’®${index + 1}: "${text}" -> "${href}"`);
+            
+            // åŒ¹é…�æ•™å‘˜æ³¨å†Œ/ç™»å½•æŒ‰é’®
+            if (text === 'æ•™å‘˜æ³¨å†Œ/ç™»å½•' || href.includes('teacher_login')) {
+                if (isLoggedIn) {
+                    button.textContent = 'ä¸ªäººä¸­å¿ƒ';
+                    button.href = './user_center.html';
+                    console.log('âœ… ç§»åŠ¨ç«¯æŒ‰é’®å·²æ›´æ–°ä¸º: ä¸ªäººä¸­å¿ƒ');
+                } else {
+                    button.textContent = 'æ•™å‘˜æ³¨å†Œ/ç™»å½•';
+                    button.href = './teacher_login.html';
+                    console.log('âœ… ç§»åŠ¨ç«¯æŒ‰é’®å·²æ›´æ–°ä¸º: æ•™å‘˜æ³¨å†Œ/ç™»å½•');
+                }
+            }
+        });
+    } else {
+        console.log('â�Œ æœªæ‰¾åˆ°ç§»åŠ¨ç«¯mobile-auth-sectionå…ƒç´ ');
+    }
+}
+</script>
+
+<script src="./js/standard-city-selector.js"></script>
+<script>window.onload=function(){if(window.curr_city){document.title=document.title.split("åŒ—äº¬").join(window.curr_city);var e=document.querySelector('meta[name="description"]');e&&(e.content=e.content.split("åŒ—äº¬").join(window.curr_city));var t=document.querySelector('meta[name="keywords"]');t&&(t.content=t.content.split("åŒ—äº¬").join(window.curr_city));replaceTextInElement(document.body)}};function replaceTextInElement(e){if(3===e.nodeType)e.textContent=e.textContent.split("åŒ—äº¬").join(window.curr_city);else for(var t=0;t<e.childNodes.length;t++)replaceTextInElement(e.childNodes[t])}</script>
+
+<script>
+    // ç¡®ä¿�åœ¨DOMåŠ è½½å®Œæˆ�å��æ‰§è¡Œ
+    document.addEventListener('DOMContentLoaded', function() {
+        // åˆ�å§‹æ›¿æ�¢é¡µé�¢ä¸­çš„åŸ�å¸‚å��ç§°
+        function updateCityText() {
+            const currCityName = window.curr_cityname || 'åŒ—äº¬å¸‚';
+            
+            // æ›¿æ�¢é¡µé�¢ä¸­çš„åŸ�å¸‚æ˜¾ç¤ºå…ƒç´ 
+            const cityElements = document.querySelectorAll('#city-display, .city-name, .current-city, .location');
+            cityElements.forEach(element => {
+                if (element) {
+                    // ä¸º location å’Œ city-display å…ƒç´ æ·»åŠ  &nbsp;&nbsp; å‰�ç¼€
+                    if (element.classList.contains('location') || element.id === 'city-display') {
+                        element.innerHTML = `&nbsp;&nbsp;${currCityName}`;
+                    } else {
+                        // å…¶ä»–å…ƒç´ ä¿�æŒ� textContent
+                        element.textContent = currCityName;
+                    }
+                }
+            });
+            
+            // æ›¿æ�¢é¡µé�¢ä¸­æ‰€æœ‰åŒ…å�«"åŒ—äº¬"çš„æ–‡æœ¬å†…å®¹ï¼ˆæ�’é™¤ç‰¹å®šå…ƒç´ ï¼‰
+            const elements = document.querySelectorAll('body *:not(script):not(style):not(iframe)');
+            elements.forEach(element => {
+                if (element.nodeType === 1 && element.childNodes) {
+                    for (let i = 0; i < element.childNodes.length; i++) {
+                        const node = element.childNodes[i];
+                        if (node.nodeType === 3 && node.nodeValue && node.nodeValue.includes('åŒ—äº¬')) {
+                            node.nodeValue = node.nodeValue.replace(/åŒ—äº¬/g, currCityName.replace('å¸‚', ''));
+                        }
+                    }
+                }
+            });
+            
+            // æ›´æ–°æ ‡é¢˜å’Œmetaæ ‡ç­¾ä¸­çš„åŸ�å¸‚å��ç§°
+            if (document.title && document.title.includes('åŒ—äº¬')) {
+                document.title = document.title.replace(/åŒ—äº¬/g, currCityName.replace('å¸‚', ''));
+            }
+            
+            const descriptionMeta = document.querySelector('meta[name="description"]');
+            if (descriptionMeta && descriptionMeta.content && descriptionMeta.content.includes('åŒ—äº¬')) {
+                descriptionMeta.content = descriptionMeta.content.replace(/åŒ—äº¬/g, currCityName.replace('å¸‚', ''));
+            }
+            
+            const keywordsMeta = document.querySelector('meta[name="keywords"]');
+            if (keywordsMeta && keywordsMeta.content && keywordsMeta.content.includes('åŒ—äº¬')) {
+                keywordsMeta.content = keywordsMeta.content.replace(/åŒ—äº¬/g, currCityName.replace('å¸‚', ''));
+            }
+        }
+        
+        // åˆ�å§‹æ‰§è¡Œä¸€æ¬¡
+        updateCityText();
+        
+        // ç›‘å�¬åŸ�å¸‚åˆ‡æ�¢äº‹ä»¶
+        window.addEventListener('cityChanged', function(event) {
+            const newCity = event.detail.city;
+            if (newCity) {
+                // æ›´æ–°å…¨å±€å�˜é‡�
+                window.curr_cityname = newCity;
+                // é‡�æ–°æ›¿æ�¢é¡µé�¢å†…å®¹
+                updateCityText();
+                // è§¦å�‘è�”ç³»ä¿¡æ�¯æ›´æ–°
+                window.updateContactByCity(newCity);
+            }
+        });
+        
+        // æš´éœ²åŸ�å¸‚åˆ‡æ�¢å‡½æ•°ä¾›å…¶ä»–è„šæœ¬è°ƒç”¨
+        window.switchCity = function(cityName) {
+            // è§¦å�‘åŸ�å¸‚åˆ‡æ�¢äº‹ä»¶
+            window.dispatchEvent(new CustomEvent('cityChanged', {
+                detail: {
+                    city: cityName
+                }
+            }));
+        };
+    });
+</script>
+
+<script>
+    // ç¡®ä¿�åœ¨DOMåŠ è½½å®Œæˆ�å��æ‰§è¡Œ
+    document.addEventListener('DOMContentLoaded', function() {
+        // æ›´æ–°titleå’Œmetaæ ‡ç­¾ä¸­çš„åŸ�å¸‚å��ç§°
+        function updateMetaTags() {
+            const currCityName = window.curr_cityname || 'è¥¿å®‰å¸‚';
+            const currCityShort = currCityName.replace('å¸‚', '');
+            
+            // æ›´æ–°title
+            if (document.title && document.title.includes('åŒ—äº¬')) {
+                document.title = document.title.replace(/åŒ—äº¬/g, currCityShort);
+            }
+            
+            // æ›´æ–°metaæ ‡ç­¾
+            const metaNames = ['author', 'site_name', 'copyright', 'keywords', 'description'];
+            metaNames.forEach(function(name) {
+                const metaTag = document.querySelector('meta[name="' + name + '"]');
+                if (metaTag && metaTag.content && metaTag.content.indexOf('åŒ—äº¬') !== -1) {
+                    metaTag.content = metaTag.content.replace(/åŒ—äº¬/g, currCityShort);
+                }
+            });
+        }
+        
+        // åˆ�å§‹æ‰§è¡Œä¸€æ¬¡
+        updateMetaTags();
+        
+        // ç›‘å�¬åŸ�å¸‚åˆ‡æ�¢äº‹ä»¶
+        window.addEventListener('cityChanged', function(event) {
+            const newCity = event.detail.city;
+            if (newCity) {
+                // é‡�æ–°æ›´æ–°metaæ ‡ç­¾
+                updateMetaTags();
+                // æ›´æ–°ä¾§è¾¹æ �äºŒç»´ç �
+                updateSidebarQRCode();
+            }
+        });
+    });
+</script>
+
+<script>
+    // æ›´æ–°ä¾§è¾¹æ �äºŒç»´ç �
+    function updateSidebarQRCode() {
+        const qrCodeElement = document.getElementById('contact-qr-code');
+        if (qrCodeElement && window.get_city_contact_url) {
+            qrCodeElement.src = window.get_city_contact_url;
+        }
+    }
+    
+    // é¡µé�¢åŠ è½½å®Œæˆ�å��åˆ�å§‹åŒ–äºŒç»´ç �
+    document.addEventListener('DOMContentLoaded', function() {
+        updateSidebarQRCode();
+    });
+    
+    // ç›‘å�¬åŸ�å¸‚åˆ‡æ�¢äº‹ä»¶
+    window.addEventListener('cityChanged', function() {
+        updateSidebarQRCode();
+    });
+</script>
+</body>
+
+</html>
