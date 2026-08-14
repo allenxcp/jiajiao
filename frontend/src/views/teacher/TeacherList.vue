@@ -74,7 +74,8 @@
     </div>
 
     <div class="content-area">
-      <div class="goods-grid" v-if="list.length > 0">
+      <ListSkeleton v-if="loading && list.length === 0" :count="12" />
+      <div class="goods-grid" v-else-if="list.length > 0">
         <div v-for="t in list" :key="t.id" class="goods-card" @click="$router.push(`/teachers/${t.id}`)">
           <div class="goods-img">
             <img v-if="t.avatar" :src="t.avatar" />
@@ -112,6 +113,7 @@
 import { ref, reactive, onMounted, onUnmounted, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { teacherApi } from '@/api/user'
+import ListSkeleton from '@/components/ListSkeleton.vue'
 
 const route = useRoute()
 const keyword = ref('')
@@ -293,23 +295,23 @@ onUnmounted(() => {
 .tag-active { background: #fff; color: #E2231A; border: 1px solid #E2231A; font-weight: 600; }
 
 .content-area { max-width: 1200px; margin: 0 auto; padding: 12px 20px; }
-.goods-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.goods-card { background: #fff; border: 1px solid #E8E8E8; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s; will-change: transform; }
+.goods-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; grid-auto-rows: 1fr; }
+.goods-card { background: #fff; border: 1px solid #E8E8E8; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s; will-change: transform; display: flex; flex-direction: column; min-width: 0; }
 .goods-card:hover { border-color: #E2231A; box-shadow: 0 2px 12px rgba(226,35,26,0.15); }
-.goods-img { width: 100%; height: 180px; background: #F5F5F5; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.goods-img { width: 100%; height: 180px; background: #F5F5F5; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
 .goods-img img { width: 100%; height: 100%; object-fit: cover; }
 .img-placeholder { width: 64px; height: 64px; background: #E2231A; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700; color: #fff; }
-.goods-info { padding: 12px; }
+.goods-info { padding: 12px; flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .goods-price { line-height: 1; margin-bottom: 8px; }
 .goods-price em { font-size: 14px; color: #E2231A; font-style: normal; margin-right: 2px; }
 .goods-price span { font-size: 24px; color: #E2231A; font-weight: 700; }
 .goods-price i { font-size: 13px; color: #E2231A; font-style: normal; }
 .goods-title { font-size: 14px; color: #333; line-height: 1.4; margin-bottom: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.goods-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.goods-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; height: 22px; overflow: hidden; }
 .tag-item { padding: 2px 8px; background: #FFF5F5; color: #E2231A; font-size: 12px; border-radius: 2px; }
-.goods-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #999; margin-bottom: 6px; }
+.goods-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: #999; margin-bottom: 6px; min-height: 18px; }
 .goods-meta .rating { color: #FF9500; }
-.goods-store { font-size: 12px; color: #B0B0B0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.goods-store { font-size: 12px; color: #B0B0B0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: auto; }
 
 .empty-state { text-align: center; padding: 60px 0; color: #999; font-size: 14px; }
 .load-more { text-align: center; padding: 30px 0; }
@@ -318,6 +320,6 @@ onUnmounted(() => {
 .load-more button:disabled { color: #ccc; cursor: default; }
 .scroll-sentinel { height: 1px; }
 
-@media (max-width: 1024px) { .goods-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 768px) { .goods-grid { grid-template-columns: repeat(2, 1fr); } .sort-item, .filter-item { padding: 4px 10px; font-size: 12px; } }
+@media (max-width: 1024px) { .goods-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 768px) { .goods-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sort-item, .filter-item { padding: 4px 10px; font-size: 12px; } }
 </style>

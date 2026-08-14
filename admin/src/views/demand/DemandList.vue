@@ -38,13 +38,14 @@
       <el-table-column label="发布时间" width="170" resizable>
         <template #default="{ row }">{{ formatTime(row.created_at) }}</template>
       </el-table-column>
-      <el-table-column label="操作" width="200" fixed="right" resizable>
+      <el-table-column label="操作" width="240" fixed="right" resizable>
         <template #default="{ row }">
           <template v-if="row.status==='审核中'">
             <el-button size="small" type="success" @click.stop="audit(row,'approve')">通过</el-button>
             <el-button size="small" type="danger" @click.stop="reject(row)">拒绝</el-button>
           </template>
           <el-button size="small" type="danger" v-if="activeTab==='all'&&row.status==='寻找中'" @click.stop="banDemand(row)">下架</el-button>
+          <el-button size="small" type="danger" plain @click.stop="deleteDemand(row)">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -133,7 +134,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import request from '@/api/request'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 
 function formatTime(d: string) {
   if (!d) return ''
@@ -196,6 +197,17 @@ function banDemand(row: any) { banTarget.value = row; banReason.value = ''; banV
 
 async function doBan() {
   try { await request.post(`/admin/demands/${banTarget.value.id}/ban/`, { reason: banReason.value }); ElMessage.success('已下架'); banVisible.value = false; loadPage(page.value) } catch { ElMessage.error('操作失败') }
+}
+
+async function deleteDemand(row: any) {
+  try {
+    await ElMessageBox.confirm('确定删除该条需求信息吗？删除后不可恢复', '删除确认', { confirmButtonText: '删除', cancelButtonText: '取消', type: 'warning' })
+    await request.delete(`/admin/demands/${row.id}/`)
+    ElMessage.success('已删除')
+    loadPage(page.value)
+  } catch (e: any) {
+    if (e !== 'cancel') ElMessage.error('删除失败')
+  }
 }
 
 onMounted(() => loadPage(1))

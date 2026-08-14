@@ -172,11 +172,13 @@ async function onSmsLogin() {
   position: relative;
   width: 92%;
   max-width: 420px;
+  max-height: 90vh;
   background: #fff;
   border-radius: 16px;
   padding: 0;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
   overflow: hidden;
+  overflow-y: auto;
 }
 
 .close-btn {
@@ -404,14 +406,48 @@ async function onSmsLogin() {
     padding: 0;
     max-width: none;
     width: 100%;
-    min-height: 100vh;
+    min-height: auto;
+    max-height: 100vh;
     border-radius: 0;
+    overflow-y: auto;
   }
   .modal-title {
     padding: 28px 24px 8px;
   }
   .login-form {
     padding: 20px 24px 28px;
+  }
+}
+
+@media (max-width: 480px) and (max-height: 500px) {
+  .modal-title {
+    padding: 16px 24px 4px;
+    font-size: 18px;
+  }
+  .login-form {
+    padding: 12px 24px 20px;
+  }
+  .input-wrapper {
+    padding: 10px 14px;
+  }
+  .role-option {
+    padding: 8px;
+  }
+  .submit-btn {
+    padding: 12px;
+    margin-top: 14px;
+  }
+  .remember-row {
+    margin-top: 6px;
+  }
+  .role-selector {
+    margin-top: 10px;
+  }
+  .auto-login-hint {
+    margin-top: 8px;
+  }
+  .agreement-hint {
+    margin-top: 6px;
   }
 }
 </style>

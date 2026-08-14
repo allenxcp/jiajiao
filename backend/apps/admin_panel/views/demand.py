@@ -55,6 +55,18 @@ class AdminDemandView(APIView):
             'page': page, 'page_size': page_size
         })
 
+    def delete(self, request, pk):
+        try:
+            demand = TutorDemand.objects.get(id=pk)
+        except TutorDemand.DoesNotExist:
+            return api_error('需求不存在', status=404)
+
+        title = demand.title or str(pk)
+        demand.delete()
+        log_action(request.user, 'delete_demand', 'demand', str(pk),
+                   f'删除需求: {title}', request)
+        return api_response({'message': '需求已删除'})
+
     def _get_detail(self, pk):
         try:
             d = TutorDemand.objects.select_related('user').get(id=pk)

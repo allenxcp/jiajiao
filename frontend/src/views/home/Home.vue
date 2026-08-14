@@ -446,6 +446,8 @@ ul { list-style: none; }
   width: 100%;
   max-width: 420px;
   aspect-ratio: 1;
+  --orbit-r: 130px;
+  --line-w: 130px;
 }
 .match-ring {
   position: absolute;
@@ -477,7 +479,7 @@ ul { list-style: none; }
   position: absolute;
   top: 0;
   left: 0;
-  width: 130px;
+  width: var(--line-w);
   height: 2px;
   transform-origin: left center;
 }
@@ -497,9 +499,9 @@ ul { list-style: none; }
   left: 50%;
   z-index: 2;
 }
-.w-student { transform: translate(-50%, -50%) rotate(225deg) translateX(130px); }
-.w-parent { transform: translate(-50%, -50%) rotate(135deg) translateX(130px); }
-.w-teacher { transform: translate(-50%, -50%) rotate(45deg) translateX(130px); }
+.w-student { transform: translate(-50%, -50%) rotate(225deg) translateX(var(--orbit-r)); }
+.w-parent { transform: translate(-50%, -50%) rotate(135deg) translateX(var(--orbit-r)); }
+.w-teacher { transform: translate(-50%, -50%) rotate(45deg) translateX(var(--orbit-r)); }
 
 .match-node {
   display: flex;
@@ -840,8 +842,9 @@ ul { list-style: none; }
 /* RESPONSIVE */
 @media (max-width: 1024px) {
   .hero-in { grid-template-columns: 1fr; gap: 48px; }
-  .hero-r { order: -1; min-height: 360px; }
+  .hero-r { order: -1; min-height: 340px; }
   .hero h1 { font-size: 40px; }
+  .match-stage { max-width: 340px; --orbit-r: 110px; --line-w: 110px; }
   .steps { grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .step-arrow { display: none; }
   .sub-grid { grid-template-columns: repeat(2, 1fr); }
@@ -862,19 +865,22 @@ ul { list-style: none; }
   .sub-grid { grid-template-columns: 1fr; }
   .stats-in { grid-template-columns: 1fr 1fr; gap: 28px; }
   .stat-num { font-size: 36px; }
-  .hero-r { min-height: 300px; }
-  .match-stage { max-width: 300px; }
-  .match-line { width: 90px; }
-  .w-student { transform: translate(-50%, -50%) rotate(225deg) translateX(90px); }
-  .w-parent { transform: translate(-50%, -50%) rotate(135deg) translateX(90px); }
-  .w-teacher { transform: translate(-50%, -50%) rotate(45deg) translateX(90px); }
-  .mn-ic { width: 48px; height: 48px; border-radius: 14px; }
+  .hero-r { min-height: 280px; }
+  .match-stage { max-width: 260px; --orbit-r: 80px; --line-w: 80px; }
+  .mn-ic { width: 44px; height: 44px; border-radius: 12px; }
   .mn-ic svg { width: 20px; height: 20px; }
   .match-node h4 { font-size: 12px; }
   .match-node p { font-size: 10px; }
   .orbit-student, .orbit-student .match-node { animation-duration: 28s; }
   .orbit-parent, .orbit-parent .match-node { animation-duration: 38s; }
   .orbit-teacher, .orbit-teacher .match-node { animation-duration: 48s; }
+}
+
+@media (max-width: 480px) {
+  .hero-r { min-height: 240px; }
+  .match-stage { max-width: 220px; --orbit-r: 65px; --line-w: 65px; }
+  .mn-ic { width: 40px; height: 40px; border-radius: 10px; }
+  .mn-ic svg { width: 18px; height: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

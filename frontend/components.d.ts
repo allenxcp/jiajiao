@@ -11,6 +11,7 @@ declare module 'vue' {
     Footer: typeof import('./src/components/Footer.vue')['default']
     Header: typeof import('./src/components/Header.vue')['default']
     Input: typeof import('./src/components/shared/Input.vue')['default']
+    ListSkeleton: typeof import('./src/components/ListSkeleton.vue')['default']
     LoginModal: typeof import('./src/components/LoginModal.vue')['default']
     RadioGroup: typeof import('./src/components/shared/RadioGroup.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
